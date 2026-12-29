@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nouvel an chez Max et Julie</title><meta name="robots" content="noindex"><meta name="description" content="Dis si tu viens, choisis ce que tu ramènes.">
+<meta property="og:title" content="Nouvel an chez Max et Julie"><meta property="og:description" content="Dis si tu viens, choisis ce que tu ramènes.">
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0a08;--deep:#000;--up:#1d1910;--ink:#fbf4e2;--soft:#cfc09a;--gold:#e3b94f;--line:#4a3d1e;--foil:linear-gradient(100deg,#c8973a,#f3d98c 45%,#dcae45)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Outfit,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+h1,h2{font-family:Limelight,Georgia,serif;font-weight:400;line-height:1.08;margin:0;color:var(--gold);text-wrap:balance}h1{font-size:clamp(34px,8vw,52px)}h2{font-size:30px}h3{font-size:19px;font-weight:600;margin:0}p{margin:0}ul{list-style:none;margin:0;padding:0}
+.pg{max-width:760px;margin:auto;padding:24px 16px 32px;display:grid;gap:22px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.soft{color:var(--soft)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:48px;border:1.5px solid var(--line);background:none;border-radius:14px;padding:10px 18px;cursor:pointer;font-weight:600}button:hover{border-color:var(--gold)}button:disabled{opacity:.5;cursor:default}
+.go{background:var(--foil);color:#000;border-color:transparent}.big{width:100%;min-height:56px;font-size:18px}.txt{border-color:transparent;color:var(--gold);padding-inline:6px}
+input,select,textarea{width:100%;min-height:50px;padding:11px 14px;background:var(--deep);border:1.5px solid #75623a;border-radius:12px}label{display:grid;gap:5px;font-size:15px;color:var(--soft)}label>*{font-size:17px;color:var(--ink)}
+:focus-visible{outline:3px solid #fff1c4;outline-offset:2px}.e{display:block;flex:none;object-fit:contain}a{color:var(--gold)}
+.card{background:var(--up);border-radius:18px;padding:18px;display:grid;gap:14px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:auto;background:var(--up);border-radius:14px;padding:4px}.seg button{border:0;border-radius:11px;padding:8px 4px;font-size:16px;white-space:nowrap;color:var(--soft);min-height:46px}.seg button[aria-pressed=true]{background:#4a3d1e;color:var(--ink)}
+dialog{border:0;border-radius:22px;background:var(--up);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 40px);padding:20px;overflow-y:auto}dialog::backdrop{background:#000b}dialog form{display:grid;gap:14px}.x{justify-self:end;width:48px;padding:0;border:0;font-size:26px;font-weight:400;margin:-8px -8px -14px 0}
+@media(max-width:600px){dialog{margin:auto 0 0;width:100%;max-width:100%;border-radius:22px 22px 0 0;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}}
+#toast{position:fixed;z-index:9;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#000;padding:10px 16px;border-radius:14px;width:max-content;max-width:calc(100vw - 32px);display:flex;align-items:center;gap:8px}#toast button{border:0;color:#6b4a00;text-decoration:underline;padding:0 8px}
+nav{position:fixed;z-index:5;inset:auto 0 0;background:#14110a;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}nav div{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr)}nav button{border:0;border-radius:0;min-height:68px;padding:8px 2px;display:grid;justify-items:center;gap:2px;font-size:14px;color:var(--soft);position:relative}nav .e{filter:grayscale(1);opacity:.65}nav [aria-current=page]{color:var(--gold)}nav [aria-current=page] .e{filter:none;opacity:1}nav i{position:absolute;top:5px;left:calc(50% + 10px);background:var(--gold);color:#000;border-radius:10px;min-width:20px;padding:0 5px;font:600 13px/20px Outfit,sans-serif}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<p id="demo" hidden style="background:#fff1c4;color:#000;text-align:center;padding:8px 16px;font-size:15px">Mode démo : prénoms d’exemple, rien n’est enregistré.</p>
+<main>
+<style>.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:center}.hero svg{width:100%;display:block}.hero>div{display:grid;gap:10px}#clock{color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums}@media(max-width:480px){.hero{grid-template-columns:1.25fr 1fr;gap:6px}h1{font-size:31px}}
+.ans button{display:flex;align-items:center;gap:14px;text-align:left;font-size:19px;min-height:72px;width:100%;background:var(--up)}.ans{display:grid;gap:12px}</style>
+<div class="pg" id="hero"><div class="hero"><div><h1>Nouvel an chez Max et Julie</h1><p id="info"></p><p id="clock"></p></div><svg id="tower" viewBox="0 0 400 390" role="img" aria-label="Pyramide de coupes de champagne qui se remplit quand la liste avance"></svg></div><p id="msg" role="status" hidden></p></div>
+
+<div class="pg" id="gate" hidden style="padding-top:0"><form id="join" class="card"><label for="jn" style="font-size:20px;color:var(--ink)">Ton prénom</label><input id="jn" maxlength="30" required autocomplete="given-name"><button class="go big">C’est parti</button></form><div id="known"></div></div>
+<div class="pg" id="ask" hidden style="padding-top:0"><h2 id="askh"></h2><div class="ans" id="ans"></div></div>
+
+<style>#todo li{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line)}#todo label{flex:1;display:flex;align-items:center;gap:12px;min-height:60px;cursor:pointer;color:var(--ink)}#todo input{width:26px;min-height:26px;height:26px;padding:0;accent-color:#e3b94f;flex:none}#todo input:checked~span{text-decoration:line-through;opacity:.6}
+#gauge button{width:100%;border:0;padding:10px 0;display:grid;grid-template-columns:36px 1fr;gap:4px 12px;align-items:center;text-align:left;font-weight:400;border-radius:8px}#gauge b{font-weight:600}.bar{position:relative;height:14px;border-radius:7px;background:#000}.bar i{position:absolute;inset:0 auto 0 0;border-radius:7px}.bar .want{background:repeating-linear-gradient(115deg,#8f6d24 0 4px,#3a2e12 4px 8px)}.bar .got{background:var(--foil)}.bad{color:#ffb09a}.good{color:#a9e0a0}
+.k{display:inline-block;width:24px;height:12px;border-radius:6px;margin-right:6px}details{font-size:15px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--gold)}</style>
+<div class="pg" data-p="home" hidden style="padding-top:0"><section class="card"><h3 id="mineh"></h3><ul id="todo"></ul><button class="go big" id="pick"></button></section>
+<section class="card"><div><h3>On a assez ?</h3><p id="verdict" style="margin-top:4px"></p></div><div id="gauge"></div><div class="row soft" style="font-size:15px;gap:4px 18px"><span><i class="k" style="background:var(--foil)"></i>pris</span><span><i class="k" style="background:repeating-linear-gradient(115deg,#8f6d24 0 4px,#3a2e12 4px 8px)"></i>encore à prendre</span></div><details><summary>Comment c’est calculé</summary><p class="soft" id="skip"></p></details></section></div>
+
+<style>.it{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line)}.it>.open{flex:1;border:0;padding:10px 0;display:flex;align-items:center;gap:12px;text-align:left;font-weight:400;min-height:68px;border-radius:8px}.it b{display:block;font-weight:600;line-height:1.25;overflow-wrap:anywhere}.it .go{flex:none;padding-inline:16px}.who{color:var(--soft);flex:none;max-width:32%;overflow-wrap:anywhere;text-align:right}#cats section+section{margin-top:26px}#cats h3{color:var(--gold);padding-bottom:8px}
+.empty{text-align:center;padding:36px 10px;display:grid;gap:14px;justify-items:center}</style>
+<div class="pg" data-p="list" hidden><div class="top"><h2>La liste</h2><button id="addb">+ Ajouter</button></div><div class="seg" id="filt"></div><div id="cats"></div></div>
+
+<style>#recs{display:grid;gap:10px}#recs>button{border:0;background:var(--up);border-radius:18px;display:flex;gap:14px;align-items:center;text-align:left;padding:12px 14px;font-weight:400}#recs b{display:block;font-weight:600}
+#cks{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}#cks article{padding:0 16px 16px;overflow:hidden;gap:12px;align-content:space-between}#cks svg{width:calc(100% + 32px)!important;margin:0 -16px}#cks .row button{flex:1}
+.rec h3{overflow-wrap:anywhere;font:400 clamp(22px,6vw,28px)/1.1 Limelight,serif;color:var(--gold)}.rec h4{margin:4px 0 0;font-size:18px}.ing li{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-top:1px solid var(--line)}.ing span:last-child{white-space:nowrap;color:var(--gold)}
+.steps label{display:grid;grid-template-columns:26px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:start;cursor:pointer}.steps input{width:24px;min-height:24px;height:24px;padding:0;accent-color:#e3b94f}.steps input:checked+span{opacity:.5;text-decoration:line-through}.tip{background:#000;border-radius:12px;padding:12px 14px}</style>
+<div class="pg" data-p="rec" hidden><div><h2>Recettes</h2><p class="soft" id="rh" style="margin-top:6px"></p></div><div class="seg" id="kind"></div><div id="recs"></div><div id="cks"></div></div>
+
+<style>#gs li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}</style>
+<div class="pg" data-p="who" hidden><div><h2>Qui vient</h2><p class="soft" id="gsum" style="margin-top:6px"></p></div>
+<div class="card"><div class="top"><h3 id="hey"></h3><button class="txt" id="swap">Ce n’est pas moi</button></div><div class="seg" id="ms"></div><div id="more" style="display:grid;gap:14px"><label>Tu amènes du monde ?<select id="mp"><option value="0">Non, juste moi</option><option value="1">1 personne</option><option value="2">2 personnes</option><option value="3">3 personnes</option><option value="4">4 personnes</option><option value="5">5 personnes</option></select></label>
+<label>Et pour rentrer ?<select id="mh"><option value="">Je ne sais pas encore</option><option value="dort">Je dors sur place</option><option value="sam">Je conduis, je ne bois pas</option><option value="autre">Taxi, à pied, on vient me chercher</option></select></label><label>Allergies, régime<input id="md" maxlength="120" placeholder="Végé, sans gluten…"></label></div></div>
+<button class="go big" id="share">Copier le lien d’invitation</button><ul id="gs"></ul><div class="row"><button id="copy">Copier le récap pour le groupe</button><button id="evb" hidden>Modifier les infos</button></div><p class="soft" style="font-size:15px">Toute personne qui a le lien peut lire et modifier la liste.</p></div>
+</main>
+<nav id="nav" aria-label="Rubriques" hidden><div></div></nav>
+<dialog id="dlg" aria-label="Détail"></dialog><div id="toast" role="status" hidden></div>
+
+<script>{
+const CONFIG={url:"https://zvpbolszzsbufqsykwex.supabase.co",key:"sb_publishable_G677bR17cOwapf5Im8MagQ_G9OgO3MI"};
+const CATS={sale:"Salé",sucre:"Sucré",alcool:"Alcools",cocktail:"Pour le cocktail",softs:"Softs",matos:"Matos et ambiance"},CE={sale:"🍢",sucre:"🍰",alcool:"🍾",cocktail:"🍸",softs:"🧃",matos:"🪩"};
+// [rayon, emoji, nom, quantité par personne, unité, quantité fixe]
+const IDEAS=[
+["sale", "🍞", "Pain", 100, "g"],
+["sale", "🐟", "Blinis au saumon fumé", 2, "pièces"],
+["sale", "🦆", "Toasts de foie gras", 2, "pièces"],
+["sale", "🧀", "Plateau de fromages", 60, "g"],
+["sale", "🥓", "Plateau de charcuterie", 60, "g"],
+["sale", "🥕", "Houmous et crudités", 80, "g"],
+["sale", "🥜", "Chips et cacahuètes", 50, "g"],
+["sale", "🦪", "Huîtres", 3, "pièces"],
+["sale", "🦐", "Crevettes et mayo", 60, "g"],
+["sale", "🧀", "Gougères", 3, "pièces"],
+["sale", "🍔", "Mini-burgers", 1, "pièces"],
+["sale", "🥑", "Verrines avocat-crevette", 1, "verrines"],
+["sale", "🧄", "Préfou", 3, "tranches"],
+["sale", "🍅", "Brochettes tomate-mozza", 2, "pièces"],
+["sale", "🍄", "Feuilletés aux champignons", 2, "pièces"],
+["sale", "🥐", "Mini-croissants jambon-fromage", 2, "pièces"],
+["sale", "🌭", "Feuilletés saucisse", 2, "pièces"],
+["sale", "🍕", "Mini-pizzas", 2, "pièces"],
+["sale", "🍰", "Cake salé", 1, "parts"],
+["sale", "🥪", "Pain surprise", 2, "pièces"],
+["sale", "🥚", "Œufs mimosa", 1, "pièces"],
+["sale", "🌮", "Guacamole et tortillas", 60, "g"],
+["sale", "🍢", "Brochettes yakitori", 2, "pièces"],
+["sale", "🍣", "Sushis et makis", 3, "pièces"],
+["sale", "🥟", "Samoussas et nems", 2, "pièces"],
+["sale", "🐌", "Escargots", 3, "pièces"],
+["sale", "🫒", "Olives et tapenade", 30, "g"],
+["sale", "🍇", "Raisin et figues", 50, "g"],
+["sale", "🍲", "Soupe à l’oignon de fin de nuit", 0.25, "L"],
+["sucre", "🍪", "Macarons", 2, "pièces"],
+["sucre", "🪵", "Bûche", 1, "parts"],
+["sucre", "🍊", "Clémentines", 1, "pièces"],
+["sucre", "🍫", "Truffes au chocolat", 2, "pièces"],
+["sucre", "🍮", "Verrines mousse au chocolat", 1, "verrines"],
+["sucre", "🧁", "Mini-choux à la crème", 2, "pièces"],
+["sucre", "🍍", "Brochettes de fruits", 1, "pièces"],
+["sucre", "🍬", "Papillotes", 3, "pièces"],
+["sucre", "🍨", "Glace ou sorbet", 0.1, "L"],
+["sucre", "🥧", "Tarte au citron", 1, "parts"],
+["alcool", "🍾", "Champagne pour minuit", 0.34, "bouteille(s)"],
+["alcool", "🥂", "Crémant ou prosecco", 0.2, "bouteille(s)"],
+["alcool", "🥃", "La très belle bouteille", 0, "", "1"],
+["alcool", "🥂", "Vin blanc", 0.2, "bouteille(s)"],
+["alcool", "🍷", "Vin rouge", 0.2, "bouteille(s)"],
+["alcool", "🍺", "Bières 33 cl", 1.5, "bouteilles"],
+["alcool", "🍏", "Cidre", 0.15, "bouteille(s)"],
+["alcool", "🌿", "Gin", 0.07, "bouteille(s) 70 cl"],
+["alcool", "🏝️", "Rhum", 0.07, "bouteille(s) 70 cl"],
+["alcool", "🧊", "Vodka", 0.07, "bouteille(s) 70 cl"],
+["alcool", "🌵", "Tequila", 0.05, "bouteille(s) 70 cl"],
+["alcool", "☀️", "Pastis", 0.04, "bouteille(s) 70 cl"],
+["alcool", "🍐", "Digestif", 0, "", "1 bouteille"],
+["softs", "💧", "Eau plate", 0.5, "L"],
+["softs", "🫧", "Eau gazeuse", 0.5, "L"],
+["softs", "🧃", "Jus de fruits", 0.3, "L"],
+["softs", "🥤", "Cola", 0.3, "L"],
+["softs", "🍋", "Limonade", 0.25, "L"],
+["softs", "🫙", "Tonic", 0.25, "L"],
+["softs", "🎉", "Pétillant sans alcool", 0.15, "bouteille(s)"],
+["softs", "🍑", "Thé glacé", 0.25, "L"],
+["softs", "☕", "Café du lendemain", 0, "", "1 paquet"],
+["matos", "🧊", "Glaçons", 0.7, "kg"],
+["matos", "🥂", "Coupes ou flûtes", 1, "verres"],
+["matos", "🍽️", "Assiettes", 2, "pièces"],
+["matos", "🧺", "Serviettes", 4, "pièces"],
+["matos", "🥳", "Cotillons", 1, "kits"],
+["matos", "🔊", "Enceinte et playlist", 0, "", "1"],
+["matos", "🥤", "Gobelets", 2, "pièces"],
+["matos", "🍴", "Couverts", 2, "pièces"],
+["matos", "🖊️", "Feutre pour marquer les verres", 0, "", "1"],
+["matos", "🔧", "Tire-bouchon", 0, "", "1"],
+["matos", "🗑️", "Sacs-poubelle et bac à verre", 0, "", "1 rouleau"],
+["matos", "🪣", "Seau à glace", 0, "", "2"],
+["matos", "🪩", "Boule à facettes", 0, "", "1"],
+["matos", "🎤", "Karaoké", 0, "", "1"],
+["matos", "🃏", "Jeux de soirée", 0, "", "2"],
+["matos", "📸", "Appareil photo jetable", 0, "", "1"],
+["matos", "🛏️", "Duvets et matelas gonflables", 0, "", "selon qui dort"],
+["matos", "💊", "Doliprane du lendemain", 0, "", "1 boîte"],
+["alcool", "🦌", "Jägermeister", 0.07, "bouteille(s) 70 cl"],
+["alcool", "🌿", "Menthe-Pastille", 0.07, "bouteille(s) 70 cl"],
+["alcool", "🍃", "Get 27", 0.07, "bouteille(s) 70 cl"],
+["alcool", "🥃", "Whisky", 0.07, "bouteille(s) 70 cl"],
+["alcool", "🥥", "Malibu", 0.07, "bouteille(s) 70 cl"],
+["alcool", "🍫", "Baileys", 0.07, "bouteille(s) 70 cl"],
+["alcool", "🍋", "Limoncello", 0.07, "bouteille(s) 70 cl"],
+["alcool", "🍊", "Cointreau", 0.07, "bouteille(s) 70 cl"],
+["alcool", "🍊", "Aperol", 0.07, "bouteille(s) 70 cl"],
+["alcool", "🍷", "Pineau des Charentes", 0.07, "bouteille(s) 70 cl"],
+["alcool", "🍇", "Cognac", 0.07, "bouteille(s) 70 cl"],
+["alcool", "🫒", "Martini", 0.07, "bouteille(s) 70 cl"],
+["alcool", "🌼", "Suze", 0.07, "bouteille(s) 70 cl"],
+["alcool", "🍑", "Liqueur de pêche", 0.07, "bouteille(s) 70 cl"],
+["alcool", "🍊", "Picon bière", 0.07, "bouteille(s) 70 cl"],
+["alcool", "🦌", "Jägerbomb", 1, "verres"],
+["alcool", "🌿", "Menthe-Pastille limonade", 1, "verres"],
+["alcool", "🍹", "Mojito", 1, "verres"],
+["alcool", "🍊", "Spritz", 1, "verres"],
+["alcool", "🍸", "Gin tonic", 1, "verres"],
+["alcool", "🍋", "Margarita", 1, "verres"],
+["alcool", "🥤", "Cuba libre", 1, "verres"],
+["alcool", "🍍", "Piña colada", 1, "verres"],
+["alcool", "🌅", "Tequila sunrise", 1, "verres"],
+["alcool", "🏖️", "Sex on the beach", 1, "verres"],
+["alcool", "🍒", "Cosmopolitan", 1, "verres"],
+["alcool", "🥃", "Ti-punch", 1, "verres"],
+["alcool", "🍹", "Punch maison", 1, "verres"],
+["alcool", "☕", "Espresso martini", 1, "verres"],
+["alcool", "🥛", "White russian", 1, "verres"],
+["alcool", "🍾", "Kir royal", 1, "verres"],
+["alcool", "🔥", "Shooters assortis", 1, "verres"],
+["alcool", "🍅", "Bloody mary", 1, "verres"],
+["alcool", "🍺", "Bières Heineken", 0.6, "bouteilles"],
+["alcool", "🍺", "Bières 1664", 0.6, "bouteilles"],
+["alcool", "🍺", "Bières Kronenbourg", 0.6, "bouteilles"],
+["alcool", "🍺", "Bières Leffe", 0.6, "bouteilles"],
+["alcool", "🍺", "Bières Grimbergen", 0.6, "bouteilles"],
+["alcool", "🍺", "Bières Affligem", 0.6, "bouteilles"],
+["alcool", "🍺", "Bières Desperados", 0.6, "bouteilles"],
+["alcool", "🍺", "Bières Corona", 0.6, "bouteilles"],
+["alcool", "🍺", "Bières Chouffe", 0.6, "bouteilles"],
+["alcool", "🍺", "Bières Pelforth", 0.6, "bouteilles"],
+["alcool", "🍺", "Bières Hoegaarden", 0.6, "bouteilles"],
+["alcool", "🍺", "Bières Stella Artois", 0.6, "bouteilles"],
+["alcool", "🍺", "Bières Carlsberg", 0.6, "bouteilles"],
+["alcool", "🍺", "Bières Guinness", 0.6, "bouteilles"],
+["alcool", "🍺", "Bières Duvel", 0.6, "bouteilles"],
+["alcool", "🍺", "Bières Chimay", 0.6, "bouteilles"],
+["alcool", "🍺", "Bières Tripel Karmeliet", 0.6, "bouteilles"],
+["alcool", "🍺", "Bières Kwak", 0.6, "bouteilles"],
+["alcool", "🍺", "Bières Delirium", 0.6, "bouteilles"],
+["alcool", "🍺", "Bières Cuvée des Trolls", 0.6, "bouteilles"],
+["alcool", "🍺", "Bières Goudale", 0.6, "bouteilles"],
+["alcool", "🍺", "Bières Jenlain", 0.6, "bouteilles"],
+["alcool", "🍺", "Bières Peroni", 0.6, "bouteilles"],
+["alcool", "🍺", "Bières Moretti", 0.6, "bouteilles"],
+["alcool", "🍺", "Bières San Miguel", 0.6, "bouteilles"],
+["alcool", "🍺", "Bières Budweiser", 0.6, "bouteilles"],
+["alcool", "🍺", "Bières Mélusine", 0.6, "bouteilles"],
+["alcool", "🍺", "Bières IPA artisanale", 0.6, "bouteilles"],
+["softs", "🍺", "Bières sans alcool", 0.6, "bouteilles"]];
+// ingrédients : [nom, cl par verre, contenance en cl, libellé]
+const COCK={angevine:["Soupe angevine","Se prépare en saladier l’après-midi. Les bulles au dernier moment.",[["Crémant de Loire",10,75,"bouteille(s)"],["Cointreau",1.5,70,"bouteille(s) 70 cl"],["Jus de citron",1.5,100,"L"],["Sirop de sucre de canne",1,70,"bouteille(s) 70 cl"]]],
+f75:["French 75","Gin, citron, champagne. Court, sec, très réveillon.",[["Champagne ou crémant pour cocktail",6,75,"bouteille(s)"],["Gin",3,70,"bouteille(s) 70 cl"],["Jus de citron",1.5,100,"L"],["Sirop de sucre de canne",1.5,70,"bouteille(s) 70 cl"]]],
+hugo:["Hugo","Fleur de sureau, menthe, bulles. Le plus léger des alcoolisés.",[["Prosecco",8,75,"bouteille(s)"],["Liqueur de sureau",4,70,"bouteille(s) 70 cl"],["Eau gazeuse pour cocktail",3,100,"L"]]],
+mule:["Moscow mule","Vodka, gingembre, citron vert. Se monte directement au verre.",[["Ginger beer",12,100,"L"],["Vodka",4.5,70,"bouteille(s) 70 cl"],["Jus de citron vert",1,100,"L"]]],
+sobre:["Minuit sobre","Sans alcool : pomme, gingembre, citron, un brin de romarin.",[["Jus de pomme",7,100,"L"],["Ginger beer",7,100,"L"],["Jus de citron",1.5,100,"L"]]]};
+const WORDS=[[/citron vert/,"🍋"],[/citron/,"🍋"],[/champagne|cr[ée]mant|prosecco/,"🍾"],[/ginger|cola|soda/,"🥤"],[/pomme/,"🍎"],[/menthe|sureau|gin\b/,"🌿"],[/cointreau|orange/,"🍊"],[/sirop|miel/,"🍯"],[/eau /,"🫧"],[/vodka|gla[cç]on/,"🧊"],[/saumon|thon|poisson|rillettes de/,"🐟"],[/fromage|raclette|mozza/,"🧀"],[/chocolat/,"🍫"],[/g[âa]teau|tarte|cake/,"🍰"],[/bi[èe]re/,"🍺"],[/vin\b/,"🍷"],[/rhum|whisky|cognac/,"🥃"],[/poulet/,"🍗"],[/salade/,"🥗"],[/quiche|pizza/,"🍕"],[/saucisson|jambon|p[âa]t[ée]|charcut/,"🥓"],[/fruit/,"🍓"],[/jeu|cartes/,"🃏"],[/bougie/,"🕯️"],[/guirlande|ballon/,"🎈"],[/p[ée]tard|artifice|cierge/,"🎆"],[/caf[ée]/,"☕"]];
+const emo=(n,c)=>IDEAS.find(x=>x[0]===c&&low(x[2])===low(n))?.[1]||WORDS.find(w=>w[0].test(low(n)))?.[1]||CE[c];
+const img=(e,s=40)=>`<img class="e" src="https://cdn.jsdelivr.net/npm/@lobehub/fluent-emoji-3d@1.1.0/assets/${[...e].map(c=>c.codePointAt(0).toString(16)).join("-")}.webp" alt="${e}" width="${s}" height="${s}" loading="lazy">`;
+document.addEventListener("error",e=>{const t=e.target;if(t.className==="e"){const s=document.createElement("span");s.textContent=t.alt;s.style.cssText=`font-size:${t.width*.78}px;line-height:${t.width}px;width:${t.width}px;text-align:center;flex:none`;t.replaceWith(s)}},true);
+const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),low=s=>s.trim().toLowerCase();
+const ls={get(k){try{return localStorage.getItem("nye-"+k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem("nye-"+k):localStorage.setItem("nye-"+k,v)}catch{}}};
+const DEMO=!CONFIG.url;let S=null,me=null,filt="free",icat="sale",raw="",seq=0,page="home",asking=false,kind="food";
+let [code,admin]=(/^#[a-z0-9]{10}(\.[a-z0-9]{12})?$/.test(location.hash)?location.hash.slice(1):"").split(".");
+if(code&&code!==ls.get("code")){ls.set("code",code);ls.set("me",null);ls.set("admin",null)}
+if(admin)ls.set("admin",admin);code=code||ls.get("code");admin=ls.get("admin");
+if(code&&!DEMO)history.replaceState(null,"","#"+code); // le code hôte ne reste pas dans l'adresse
+me=+ls.get("me")||null;if(DEMO){admin="demo";me=1}
+
+// verre dessiné : forme, couleurs du liquide, garniture
+const lime=(x,y,c="#7fc243",r=17)=>`<g transform="translate(${x} ${y})"><circle r="${r}" fill="${c}"/><circle r="${r-3}" fill="#fbf7d0"/>${[0,60,120,180,240,300].map(a=>`<path transform="rotate(${a})" d="M0-2L-5.5 ${3-r+4}Q0 ${1-r+3} 5.5 ${3-r+4}Z" fill="${c}"/>`).join("")}</g>`;
+const leaf=(x,y,a)=>`<path transform="translate(${x} ${y}) rotate(${a})" d="M0 0Q-13-14 0-32Q13-14 0 0Z" fill="#3f9b52"/><path transform="translate(${x} ${y}) rotate(${a})" d="M0 0V-26" stroke="#246b36" stroke-width="1.5"/>`,cube=(x,y,a)=>`<rect transform="translate(${x} ${y}) rotate(${a})" x="-12" y="-12" width="24" height="24" rx="5" fill="#ffffff80" stroke="#fff" stroke-width="1.5"/>`,bub=(x,y)=>[[0,0],[9,14],[-10,20],[4,34],[-5,-12]].map(([a,b])=>`<circle cx="${x+a}" cy="${y+b}" r="2.2" fill="#fff"/>`).join("");
+const DRAW={angevine:["#2a2212",g=>`<path d="M78 48Q80 104 130 106Q180 104 182 48Z" fill="url(#${g})"/>${bub(130,64)}<path d="M74 38Q76 108 130 110Q184 108 186 38" fill="#ffffff18" stroke="#fff" stroke-width="3"/><path d="M130 110V160M100 162H160" stroke="#fff" stroke-width="4" stroke-linecap="round"/>${lime(182,40,"#f5b921",20)}`,"#ffe9a8","#f2b84b"],
+f75:["#2a2212",g=>`<path d="M112 46L118 118Q130 128 142 118L148 46Z" fill="url(#${g})"/>${bub(130,72)}<path d="M108 22L117 120Q130 132 143 120L152 22" fill="#ffffff18" stroke="#fff" stroke-width="3"/><path d="M130 129V162M106 164H154" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M150 26q22-6 16 12t10 18" fill="none" stroke="#ffd83d" stroke-width="7" stroke-linecap="round"/>`,"#fff6c9","#f7dd76"],
+hugo:["#2a2212",g=>`<path d="M82 62Q84 124 130 126Q176 124 178 62Z" fill="url(#${g})"/>${cube(112,82,14)}${cube(146,90,-12)}${bub(130,74)}<path d="M86 30Q66 124 130 130Q194 124 174 30" fill="#ffffff18" stroke="#fff" stroke-width="3"/><path d="M130 130V160M100 162H160" stroke="#fff" stroke-width="4" stroke-linecap="round"/>${leaf(118,56,-24)}${leaf(130,58,4)}${leaf(142,56,32)}${lime(172,58)}`,"#f0f7c4","#c9dd7a"],
+mule:["#2a2212",g=>`<path d="M172 70q36-2 34 26t-38 26" fill="none" stroke="#a9552b" stroke-width="10"/><path d="M80 52L88 156Q130 166 172 156L180 52Z" fill="url(#${g})"/><path d="M96 66L101 150" stroke="#ffd9b8" stroke-width="7" stroke-linecap="round" opacity=".7"/><ellipse cx="130" cy="52" rx="50" ry="11" fill="#7d3a1a"/><ellipse cx="130" cy="54" rx="43" ry="8" fill="#f6e3a4"/>${cube(116,48,10)}${cube(142,46,-14)}${leaf(100,48,-26)}${leaf(108,46,-4)}${lime(166,42)}`,"#f0a066","#b9602f"],
+sobre:["#2a2212",g=>`<path d="M91 56L97 156Q130 163 163 156L169 56Z" fill="url(#${g})"/>${cube(116,78,12)}${cube(142,100,-14)}${cube(118,126,22)}${bub(134,76)}<path d="M88 26L95 158Q130 167 165 158L172 26" fill="#ffffff18" stroke="#fff" stroke-width="3"/><path d="M148 92L170 10" stroke="#2e7d46" stroke-width="3"/>${[0,1,2,3,4,5].map(i=>`<path d="M${167-i*3.2} ${20+i*12}l12-7M${167-i*3.2} ${20+i*12}l-10-9" stroke="#48a862" stroke-width="3.5" stroke-linecap="round"/>`).join("")}${lime(94,40,"#e2574c",18)}`,"#ffd98c","#e8a03c"]};
+const pic=k=>{const[b,f,c1,c2]=DRAW[k];return`<svg viewBox="0 0 260 178" aria-hidden="true" style="display:block;width:100%;background:${b}"><defs><linearGradient id="g-${k}" x2="0" y2="1"><stop stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><ellipse cx="130" cy="166" rx="74" ry="7" fill="#0003"/>${f("g-"+k)}</svg>`};
+
+/* --- données --- */
+const demo=(()=>{let n=40;const s={event:{estimate:10,starts:"à partir de 16 h pour aider",place:"",note:""},guests:[["Max","oui",0,"","dort"],["Julie","oui",0,"","dort"],["Léa","oui",1,"végétarienne","dort"],["Hugo","oui",0,"","sam"],["Inès","peut-etre",0,"","" ]].map((g,i)=>({id:i+1,name:g[0],status:g[1],plus:g[2],diet:g[3],home:g[4],cocktail:["angevine","angevine","hugo","sobre",null][i]})),
+items:[["alcool", "Champagne pour minuit", 0.34, "bouteille(s)", "", null],["alcool", "Vin blanc", 0.2, "bouteille(s)", "", null],["alcool", "Vin rouge", 0.2, "bouteille(s)", "", null],["alcool", "Bières 33 cl", 1.5, "bouteilles", "", null],["softs", "Eau gazeuse", 0.5, "L", "", null],["softs", "Jus de fruits", 0.3, "L", "", null],["softs", "Cola", 0.3, "L", "", null],["sale", "Pain", 100.0, "g", "", 2],["sale", "Blinis au saumon fumé", 2.0, "pièces", "", null],["sale", "Toasts de foie gras", 2.0, "pièces", "", null],["sale", "Plateau de fromages", 60.0, "g", "", 1],["sale", "Plateau de charcuterie", 60.0, "g", "", null],["sale", "Houmous et crudités", 80.0, "g", "", 3],["sale", "Chips et cacahuètes", 50.0, "g", "", null],["sucre", "Macarons", 2.0, "pièces", "", 2],["sucre", "Bûche", 1.0, "parts", "", null],["sucre", "Clémentines", 1.0, "pièces", "", null],["matos", "Glaçons", 0.7, "kg", "", null],["matos", "Coupes ou flûtes", 1.0, "verres", "", 1],["matos", "Assiettes", 2.0, "pièces", "", null],["matos", "Serviettes", 4.0, "pièces", "", null],["matos", "Cotillons", 1.0, "kits", "", null],["matos", "Enceinte et playlist", 0.0, "", "1", 1]].map((x,i)=>({id:i+1,cat:x[0],name:x[1],per:x[2],unit:x[3],qty:x[4],added_by:null,claimed_by:x[5],done:false,likes:i%3?[]:[2]}))};
+return(a,p={})=>{const x=s.items.find(i=>i.id===p.id),g=s.guests.find(i=>i.id===me);const dup=(c,m,id)=>{if(s.items.some(i=>i.id!==id&&i.cat===c&&low(i.name)===low(m)))throw Error("duplicate")};
+({event(){Object.assign(s.event,p)},join(){s.guests.push({id:++n,name:p.name,status:"oui",plus:0,diet:"",home:"",cocktail:null})},guest(){Object.assign(g,p);if(p.status==="non")s.items.forEach(i=>{if(i.claimed_by===me)i.claimed_by=null})},cocktail(){g.cocktail=p.v},add(){dup(p.cat,p.name);s.items.push({per:0,unit:"",qty:"",...p,id:++n,added_by:me,claimed_by:p.mine?me:null,done:false,likes:[]})},
+claim(){if(x.per)x.qty=p.qty;x.per=0;x.claimed_by=me},release(){x.claimed_by=null;x.done=false},done(){x.done=!x.done},edit(){dup(p.cat,p.name,p.id);if(x.qty!==p.qty)x.per=0;Object.assign(x,p)},del(){s.items=s.items.filter(i=>i!==x)},like(){const k=x.likes.indexOf(me);k<0?x.likes.push(me):x.likes.splice(k,1)},kick(){s.guests=s.guests.filter(i=>i.id!==p.id);s.items.forEach(i=>{if(i.claimed_by===p.id)i.claimed_by=null})}})[a]?.();return JSON.parse(JSON.stringify(s))}})();
+async function rpc(fn,body){const r=await fetch(`${CONFIG.url}/rest/v1/rpc/${fn}`,{method:"POST",headers:{apikey:CONFIG.key,"content-type":"application/json"},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw Error(j.message||"net");return j}
+const ERR={taken:"Trop tard, quelqu’un vient de le prendre.",code:"Ce lien n’est plus valable. Redemande-le à Max ou Julie.",admin:"Seul l’hôte peut faire ça.",who:"Ton prénom a été retiré. Entre-le à nouveau.",full:"La liste est pleine."};
+async function act(a,p={}){const q=++seq;try{const s=DEMO?demo(a,p):await rpc("nye_do",{p_code:code,p_admin:admin,p_me:me,p_action:a,p});if(q===seq)take(s);return s}
+ catch(e){toast(/duplicate/.test(e.message)?"C’est déjà dans la liste.":ERR[e.message]||"Pas enregistré. Vérifie ta connexion et réessaie.");if(e.message==="who"){me=null;ls.set("me",null)}pull();return null}}
+async function pull(){if(!DEMO&&!code){lost("Il manque le code dans le lien. Redemande le lien complet à Max ou Julie.");return}const q=seq;try{const s=DEMO?demo():await rpc("nye_state",{p_code:code});if(q===seq)take(s)}catch(e){if(!S||e.message==="code")lost(ERR[e.message]||"Connexion impossible. Nouvel essai dans quelques secondes.")}}
+function lost(t){$("msg").textContent=t;$("msg").hidden=false}
+function take(s){const r=JSON.stringify(s);if(r===raw)return;raw=r;S=s;draw()}
+
+/* --- calculs --- */
+const G=id=>S.guests.find(g=>g.id===id),coming=()=>S.guests.filter(g=>g.status==="oui").reduce((a,g)=>a+1+g.plus,0),heads=()=>Math.max(coming(),S.event.estimate);
+const num=n=>n.toLocaleString("fr-FR"),scale=(per,u)=>{const v=+(per*heads()).toFixed(3);return u==="g"?(v>=1000?num(Math.ceil(v/100)/10)+" kg":Math.ceil(v/50)*50+" g"):num(u==="L"?Math.ceil(v*2)/2:Math.ceil(v))+" "+(u==="bouteille(s)"||u.startsWith("bouteille(s) ")?u.replace("(s)",Math.ceil(v)>1?"s":""):u)};
+const qty=x=>+x.per?scale(+x.per,x.unit):x.qty,has=(c,n)=>S.items.some(i=>i.cat===c&&low(i.name)===low(n));
+
+/* --- jauges : besoin par personne, et combien vaut chaque ligne de la liste --- */
+const NEED=[["sale","🍢","Salé",15,"bouchées"],["sucre","🍰","Sucré",4,"bouchées"],["alcool","🍾","Alcools",5,"verres"],["softs","💧","Eau et softs",1,"L"],["glace","🧊","Glaçons",.7,"kg"],["verres","🥂","Verres et gobelets",2,"verres"]];
+function worth(i){const n=low(i.name),t=low(qty(i)).replace(/(\d)[\s\u202f\u00a0]+(?=\d{3}(\D|$))/g,"$1").replace(/,/g,"."),m=t.match(/(\d+(?:\.\d+)?)\s*([a-zà-ÿ]*)/),v=m?+m[1]:null,u=m?.[2]||"";
+const g=u==="kg"?v*1000:u==="g"?v:null,L=u==="l"||u.startsWith("litre")?v:u==="cl"?v/100:null,box=/^(bo[iî]te|bocal|bocaux|paquet|sachet|plateau|saladier|plat|barquette)/.test(u);
+if(i.cat==="sale"||i.cat==="sucre"){if(/^(pains?|baguettes?)$/.test(n))return[i.cat,0];if(v==null||box||L!=null&&i.cat==="sale")return[i.cat,L!=null?L*10:null];
+return[i.cat,g!=null?g/20:L!=null?L*10:v*(/^part/.test(u)?3:/^verrine|burger/.test(u+n)?2:1)]}
+if(i.cat==="alcool"||i.cat==="cocktail"){if(i.cat==="cocktail"&&!/champ|cr[ée]mant|prosecco|cointreau|liqueur|gin$|gin |vodka|rhum|tequila|vin /.test(n)||/ginger/.test(n))return null;if(v==null||box)return["alcool",null];
+if(/^(verre|shot|shooter)/.test(u))return["alcool",v];if(/^bi[èe]re/.test(n))return["alcool",L!=null?L*4:v*(/^(pack|carton)/.test(u)?6:1)];const hard=/70 ?cl/.test(t)||/gin|vodka|rhum|tequila|whisky|pastis|cognac|digestif|cointreau|liqueur|belle bouteille/.test(n);return["alcool",L!=null?L*(hard?25:8):v*(/^carton/.test(u)?36:hard?17:6)]}
+if(i.cat==="softs"){if(/caf[ée]|th[ée]$/.test(n))return null;return["softs",v==null||box?null:L!=null?L:v*(/^pack/.test(u)?9:/p[ée]tillant|sans alcool/.test(n)?.75:/^canette/.test(u)||/^bi[èe]re/.test(n)?.33:1.5)]}
+if(/gla[cç]on/.test(n))return["glace",g!=null?g/1000:/^(sac|sachet)/.test(u)?v*2:null];
+if(/coupe|fl[ûu]te|gobelet|^verres?/.test(n))return["verres",box?null:v];return null}
+// Recettes : quantités pour 10 personnes, mises à l'échelle. quand : v = la veille, s = dès 16 h, m = au dernier moment
+const WHEN={v:"À faire le 30",s:"Dès 16 h le 31",m:"Au dernier moment"};
+const REC={
+"Gougères":["s","15 min + 25 min de four",[["Eau",25,"cl"],["Beurre",100,"g"],["Farine",150,"g"],["Œufs",4],["Gruyère râpé",150,"g"],["Sel, poivre, muscade"]],["Préchauffe le four à 180 °C.","Porte à ébullition l’eau, le beurre en morceaux et une grosse pincée de sel.","Hors du feu, verse toute la farine d’un coup. Remue fort, puis remets sur feu doux 1 à 2 min : la pâte doit se décoller de la casserole.","Laisse tiédir 5 min. Ajoute les œufs un par un, en mélangeant bien entre chaque.","Incorpore les trois quarts du gruyère, du poivre et de la muscade.","Fais des petits tas espacés sur une plaque, parsème du reste de gruyère.","Enfourne 25 min, jusqu’à ce qu’elles soient bien dorées."],"N’ouvre pas le four avant 20 min, sinon elles retombent. Elles se réchauffent 5 min à 160 °C."],
+"Blinis au saumon fumé":["s","30 min",[["Farine",200,"g"],["Levure chimique",1,"sachet"],["Œufs",2],["Lait",20,"cl"],["Saumon fumé",300,"g"],["Crème épaisse",200,"g"],["Citron",1],["Aneth, sel, poivre"]],["Mélange farine, levure et une pincée de sel. Ajoute les œufs, puis le lait petit à petit.","Laisse reposer 15 min.","Dans une poêle huilée, à feu moyen, dépose des cuillères à soupe de pâte. Retourne quand des bulles apparaissent, encore 1 min.","Mélange la crème, le zeste et un filet de citron, l’aneth, du poivre.","Sur les blinis tièdes ou froids : une noisette de crème, un ruban de saumon, un brin d’aneth."],"Garnis dans l’heure qui précède le service et garde le saumon au frigo jusque-là."],
+"Préfou":["s","10 min + 10 min de four",[["Baguettes peu cuites",2],["Beurre demi-sel mou",200,"g"],["Gousses d’ail",6],["Persil",0.5,"botte"]],["Préchauffe le four à 200 °C.","Presse l’ail, hache le persil, écrase le tout avec le beurre.","Ouvre les baguettes en deux dans la longueur, tartine généreusement, referme.","Emballe dans du papier cuisson. 7 min au four fermé, puis 3 min ouvert pour le croustillant.","Coupe en tranches de 2 cm et sers brûlant."],"Prépare-les tartinées et emballées à l’avance. Il ne reste que le four."],
+"Toasts de foie gras":["m","15 min",[["Foie gras mi-cuit",300,"g"],["Tranches de pain d’épices",10],["Confit de figues",100,"g"],["Fleur de sel, poivre"]],["Coupe les tranches de pain d’épices en deux, toaste-les légèrement et laisse refroidir.","Passe un couteau sous l’eau chaude, essuie-le, coupe le foie gras bien froid.","Une demi-cuillère de confit, un morceau de foie gras, fleur de sel, poivre."],"Sors le foie gras du frigo 10 min avant, pas plus : trop tiède, il fond."],
+"Verrines avocat-crevette":["s","20 min",[["Avocats mûrs",4],["Crevettes cuites décortiquées",300,"g"],["Fromage frais",150,"g"],["Pamplemousse",1],["Citrons verts",2],["Ciboulette, piment, sel"]],["Mixe les avocats avec le jus d’un citron vert, du sel et une pointe de piment.","Détends le fromage frais avec un peu de jus de citron et la ciboulette.","Pèle le pamplemousse à vif et coupe la chair en petits dés.","Monte : avocat, fromage frais, pamplemousse, crevettes.","Filme et garde au frigo jusqu’au service."],"À manger dans les 4 h. Ne laisse pas traîner les crevettes sur la table."],
+"Houmous et crudités":["v","15 min",[["Pois chiches égouttés",265,"g"],["Tahin",60,"g"],["Citron",1],["Gousse d’ail",1],["Huile d’olive",3,"c. à soupe"],["Carottes, radis, concombre",400,"g"],["Cumin, paprika, sel"]],["Rince les pois chiches. Pour une texture lisse, retire les peaux.","Mixe tahin, jus de citron, ail et sel pendant 1 min.","Ajoute les pois chiches et le cumin, mixe 3 min en versant quelques cuillères d’eau glacée.","Étale dans un plat creux, huile d’olive et paprika dessus.","Coupe les crudités en bâtonnets."],"Vegan et sans gluten. Contient du sésame, préviens les allergiques."],
+"Œufs mimosa":["s","20 min",[["Œufs",5],["Mayonnaise",3,"c. à soupe"],["Moutarde",1,"c. à café"],["Ciboulette, sel, poivre"]],["Plonge les œufs 10 min dans l’eau bouillante, puis dans l’eau glacée.","Écale, coupe en deux, retire les jaunes.","Écrase les jaunes à la fourchette. Gardes-en un peu pour la déco.","Mélange le reste avec mayo, moutarde, ciboulette, sel et poivre.","Garnis les blancs et émiette le jaune réservé dessus."],"Une poche ou un sac congélation percé va plus vite que la cuillère. À garder au frigo."],
+"Feuilletés aux champignons":["s","25 min + 18 min de four",[["Pâtes feuilletées",2],["Champignons de Paris",500,"g"],["Échalotes",2],["Crème épaisse",100,"g"],["Beurre",20,"g"],["Jaune d’œuf",1],["Thym, sel, poivre"]],["Préchauffe le four à 200 °C.","Hache échalotes et champignons, fais revenir au beurre jusqu’à ce que toute l’eau soit partie, environ 10 min.","Hors du feu, ajoute crème, thym, sel, poivre. Laisse refroidir.","Découpe des ronds de pâte, garnis, plie en demi-lune, soude à la fourchette.","Dore au jaune d’œuf et enfourne 15 à 18 min."],"Farce chaude sur pâte froide = feuilletés mous. Laisse vraiment refroidir."],
+"Cake salé":["v","15 min + 45 min de four",[["Farine",180,"g"],["Levure chimique",1,"sachet"],["Œufs",3],["Lait",10,"cl"],["Huile d’olive",8,"cl"],["Gruyère râpé",100,"g"],["Jambon en dés",150,"g"],["Olives dénoyautées",100,"g"]],["Préchauffe le four à 180 °C.","Fouette les œufs, le lait et l’huile. Ajoute farine et levure.","Incorpore gruyère, jambon et olives. Poivre, sale très peu.","Verse dans un moule à cake beurré.","Enfourne 45 min. Une lame plantée au centre doit ressortir sèche."],"Meilleur le lendemain. Pour une version végé, remplace le jambon par des tomates séchées."],
+"Mini-burgers":["m","25 min",[["Petits pains briochés",10],["Bœuf haché",500,"g"],["Tranches de cheddar",5],["Oignon rouge",1],["Cornichons",10],["Sauce burger, salade"]],["Forme des palets de 50 g, un peu plus larges que les pains.","Émince l’oignon, coupe les cornichons et les tranches de cheddar en quatre.","Toaste les pains ouverts 3 min à 180 °C.","Cuis les palets à feu vif, 2 à 3 min par face, bien à cœur. Pose le cheddar en fin de cuisson.","Monte : sauce, salade, viande, oignon, cornichon. Un pique pour tenir."],"Forme les palets à 16 h, empile-les entre des feuilles de papier cuisson au frigo."],
+"Verrines mousse au chocolat":["v","20 min + 4 h au frais",[["Chocolat noir",250,"g"],["Œufs extra-frais",8],["Sucre",30,"g"],["Sel, 1 pincée"]],["Fais fondre le chocolat au bain-marie et laisse tiédir.","Sépare les blancs des jaunes. Mélange les jaunes au chocolat.","Monte les blancs en neige avec le sel. Ajoute le sucre à la fin.","Incorpore un tiers des blancs vivement, puis le reste délicatement à la spatule.","Répartis en verrines et laisse au moins 4 h au frigo."],"Œufs crus : à éviter pour une femme enceinte ou une personne fragile. À manger sous 24 h."],
+"Truffes au chocolat":["v","20 min + 2 h au frais",[["Chocolat noir",200,"g"],["Crème liquide entière",10,"cl"],["Beurre",40,"g"],["Cacao non sucré",40,"g"]],["Fais chauffer la crème jusqu’au frémissement.","Verse-la en trois fois sur le chocolat haché, en mélangeant au centre.","Ajoute le beurre en dés, lisse, puis 2 h au frigo.","Forme des billes avec les mains bien froides.","Roule dans le cacao et garde au frais."],"Un trait de rhum ou de Cointreau dans la ganache, mais alors étiquette-les."],
+"Soupe à l’oignon de fin de nuit":["s","20 min + 1 h de cuisson",[["Oignons",1500,"g"],["Beurre",60,"g"],["Farine",30,"g"],["Vin blanc sec",25,"cl"],["Bouillon",200,"cl"],["Baguette",1],["Gruyère râpé",200,"g"],["Thym, laurier, poivre"]],["Émince finement les oignons.","Fais-les fondre au beurre à feu doux 35 à 40 min, en remuant, jusqu’à une couleur caramel.","Saupoudre de farine, remue 2 min, puis verse le vin et laisse réduire.","Ajoute bouillon, thym et laurier. Laisse mijoter 25 min.","Au service : bols allant au four, tranches de pain grillées, gruyère, et gratine 5 min sous le gril."],"Prête à 16 h, il ne reste qu’à réchauffer et gratiner à 3 h du matin."]};
+const CTUTO={angevine:[["Mélange au saladier Cointreau, jus de citron et sirop.","Mets ce mélange 2 h au frigo, avec le crémant à côté.","Au service, verse le crémant bien froid, doucement, le long de la paroi.","Remue une seule fois et sers à la louche dans les coupes."],"Pas de glaçons dans le saladier, ils noient tout."],f75:[["Au shaker avec des glaçons : gin, jus de citron, sirop. Secoue 10 s.","Filtre dans une flûte bien froide.","Complète au champagne.","Tords un zeste de citron au-dessus et dépose-le."],"Pour aller vite, mélange gin, citron et sirop en bouteille l’après-midi."],hugo:[["Froisse quelques feuilles de menthe entre tes mains, dans un grand verre à vin.","Remplis de glaçons.","Verse la liqueur de sureau, puis le prosecco.","Allonge d’eau gazeuse, remue une fois, ajoute une rondelle de citron vert."],"Ne pile pas la menthe, elle devient amère."],mule:[["Remplis une tasse en cuivre ou un verre de glaçons.","Verse la vodka et le jus de citron vert.","Complète au ginger beer bien frais.","Remue une fois, citron vert et menthe dessus."],"Ginger beer, pas ginger ale : c’est lui qui pique."],sobre:[["Remplis un grand verre de glaçons.","Verse le jus de pomme et le citron.","Complète au ginger beer.","Passe un brin de romarin 2 s à la flamme et plante-le dans le verre."],"Vérifie l’étiquette du ginger beer : certains contiennent de l’alcool."]};
+const amt=(q,u)=>{if(q==null)return"";const v=q*heads()/10;if(!u)return num(Math.ceil(v-1e-6));if(u==="g")return v>=1000?num(Math.round(v/50)/20)+" kg":Math.round(v/5)*5+" g";if(u==="cl")return v>=100?num(Math.round(v/5)/20)+" L":num(Math.round(v))+" cl";const k=Math.max(.5,Math.round(v*2)/2);return num(k)+" "+(k>=2?u.replace(/^(sachet|botte)$/,"$1s"):u)};
+const ticks={};function recipe(key){const c=COCK[key],R=c?null:REC[key],st=c?CTUTO[key][0]:R[3],tip=c?CTUTO[key][1]:R[4],name=c?c[0]:key,it=c?null:IDEAS.find(x=>x[2]===key),on=it&&S.items.find(i=>low(i.name)===low(key)&&i.cat===it[0]);
+const ing=c?c[2].map(x=>[x[0],scale(x[1]*2/x[2],x[3])+` (${num(x[1])} cl par verre)`]):R[2].map(x=>[x[0],amt(x[1],x[2])]),t=ticks[key]??=new Set;
+modal(`<div class="rec" style="display:grid;gap:14px"><div style="display:flex;gap:16px;align-items:center">${c?"":img(it[1],84)}<div><h3>${name}</h3><p class="soft" style="margin-top:6px">${c?"Deux verres par personne":`${R[1]}. ${WHEN[R[0]]}`}, pour ${heads()} personnes</p></div></div>
+<h4>Ingrédients</h4><ul class="ing" style="margin:0">${ing.map(x=>`<li><span>${x[0]}</span><span>${x[1]}</span></li>`).join("")}</ul><h4>Pas à pas</h4><div class="steps">${st.map((s,i)=>`<label><input type="checkbox" data-st="${i}" ${t.has(i)?"checked":""}><span>${s}</span></label>`).join("")}</div>
+<p class="tip">💡 ${tip}</p><p><a style="color:var(--gold)" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent("recette "+name)}">Chercher un tuto vidéo sur YouTube</a></p></div>${it&&!(on&&on.claimed_by)?'<button type="button" class="go big" id="rk">C’est moi qui la fais</button>':on?.claimed_by?`<p class="soft">Recette prise par ${esc(on.claimed_by===me?"toi":G(on.claimed_by).name)}.</p>`:""}${c&&!c[2].every(x=>has("cocktail",x[0]))?'<button type="button" class="go big" id="ci">Ajouter les ingrédients à la liste</button>':""}`,null);if($("ci"))$("ci").onclick=async()=>{$("dlg").close();for(const x of c[2])if(!has("cocktail",x[0]))await act("add",{cat:"cocktail",name:x[0],per:+(x[1]*2/x[2]).toFixed(4),unit:x[3]});toast("Ingrédients ajoutés à la liste.")};
+$("dlg").querySelectorAll("[data-st]").forEach(b=>b.onchange=()=>b.checked?t.add(+b.dataset.st):t.delete(+b.dataset.st));
+if($("rk"))$("rk").onclick=async()=>{$("dlg").close();if(!need())return;const q=scale(it[3],it[4]),s=on?await act("claim",{id:on.id,qty:qty(on)}):await act("add",{cat:it[0],name:it[2],per:0,unit:it[4],qty:q,mine:true});if(s)toast(name+" : c’est pour toi.")}}
+
+const Hs=()=>S.guests.filter(g=>g.status!=="non"&&g.home==="sam").length;
+function gauges(){const H=heads(),un=[],bad=[],wait=[],T=Object.fromEntries(NEED.map(n=>[n[0],[0,0]]));for(const i of S.items){const w=worth(i);if(!w)continue;if(w[1]==null)un.push(i.name);else T[w[0]][i.claimed_by?0:1]+=w[1]}
+$("gauge").innerHTML=NEED.map(([k,e,t,per,u])=>{const need=Math.max(1,Math.ceil(per*(k==="alcool"?H-Hs():H)*10-1e-6)/10),[a,b]=T[k],f=x=>num(u==="L"||u==="kg"?Math.round(x*2)/2||(x>0?.5:0):Math.ceil(x)),pc=x=>Math.min(100,x/need*100).toFixed(1),st=a>=need-.01?0:a+b>=need-.01?1:2;
+if(st===1)wait.push(t.toLowerCase());if(st===2)bad.push(t.toLowerCase());
+return`<button data-gap="${k}" data-st="${st}" aria-label="${t} : ${f(a)} ${u} pris, ${f(b)} à prendre, il en faut ${f(need)}">${img(e,36)}<span class="top"><b>${t}</b><span class="${st===2?"bad":st?"soft":"good"}">${st===2?`Manque ${f(need-a-b)} ${u}`:st?`${f(a)} sur ${f(need)} ${u}`:"✓ C’est bon"}</span></span><span></span><span class="bar"><i class="want" style="width:${pc(a+b)}%"></i><i class="got" style="width:${pc(a)}%"></i></span></button>`}).join("");
+$("verdict").textContent=bad.length?`Non. Il faut ajouter : ${bad.join(", ")}.`:wait.length?"Oui, si quelqu’un prend ce qui reste.":"Oui, tout est couvert.";
+$("skip").textContent=`Pour ${H} personnes : 15 bouchées salées, 4 sucrées, 5 verres d’alcool (sauf conducteurs), 1 L d’eau et de softs, 700 g de glaçons et 2 verres chacun. Une bouchée compte pour 20 g, le pain n’est pas compté.`+(un.length?` Pas compté, quantité trop vague : ${un.join(", ")}.`:"")}
+
+/* --- affichage --- */
+function tower(f){const fw=(x,y,R,n,c)=>Array.from({length:n},(_,i)=>{const a=i*6.2832/n,p=(q)=>(x+Math.cos(a)*q).toFixed(1)+" "+(y+Math.sin(a)*q+q*q/R*.12).toFixed(1),m=i%2?.72:1;return`<path d="M${p(R*.28)}L${p(R*m)}" stroke="${c}" stroke-width="2" stroke-linecap="round" opacity=".75"/><circle cx="${p(R*m*1.12).split(" ")[0]}" cy="${p(R*m*1.12).split(" ")[1]}" r="2.4" fill="#fff3cf"/>`}).join("");let o=fw(72,74,58,18,"#d9a93c")+fw(338,62,46,16,"#f3d98c")+fw(352,172,26,12,"#b8862b")+fw(34,190,24,12,"#b8862b")+'<defs><linearGradient id="ch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0c2"/><stop offset="1" stop-color="#eeb44f"/></linearGradient></defs><rect x="0" y="372" width="400" height="18" fill="#1d1910"/><ellipse cx="200" cy="373" rx="190" ry="8" fill="#8f6d24"/>',k=0;
+for(let r=0;r<5;r++)for(let c=0;c<=r;c++){const x=200+(c-r/2)*72,y=36+r*67,full=k<f;k++;
+o+=`<g transform="translate(${x} ${y})">${full?'<path d="M-29 7Q-24 27 0 29Q24 27 29 7Z" fill="url(#ch)"/><ellipse cy="7" rx="29" ry="4.5" fill="#fff6da"/><circle cx="-9" cy="17" r="1.8" fill="#fff"/><circle cx="7" cy="21" r="1.4" fill="#fff"/><circle cx="13" cy="14" r="1.6" fill="#fff"/>':''}<path d="M-32 0Q-30 30 0 32Q30 30 32 0" fill="#ffffff${full?'10':'1c'}" stroke="#e9cf8b" stroke-width="1.8"/><ellipse rx="32" ry="5" fill="none" stroke="#fff3cf" stroke-width="1.8"/><path d="M0 32V63" stroke="#e9cf8b" stroke-width="3"/><ellipse cy="64" rx="17" ry="3.5" fill="#e9cf8b"/><path d="M-24 6Q-22 19 -13 25" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/></g>`}
+$("tower").innerHTML=o}
+
+const seg=(el,arr,cur,attr)=>el.innerHTML=arr.map(([v,t])=>`<button type="button" data-${attr}="${v}" aria-pressed="${v===cur}">${t}</button>`).join("");
+const ST=[["oui","🥳","Je viens"],["peut-etre","🤔","Peut-être"],["non","😢","Je ne peux pas"]];
+let formFor=null;
+function draw(){if(!S)return;const I=S.items,M=me&&G(me),free=I.filter(i=>!i.claimed_by),mine=I.filter(i=>me&&i.claimed_by===me);if(!M){me=null;asking=false}
+const e=S.event,show=M&&!asking;tower(I.length?Math.floor((I.length-free.length)/I.length*15):0);$("msg").hidden=true;
+$("info").textContent=["Jeudi 31 décembre",e.starts,e.place].filter(Boolean).join(", ")+(e.note?". "+e.note:"");
+$("hero").hidden=show&&page!=="home";$("gate").hidden=!!M;$("ask").hidden=!M||!asking;$("nav").hidden=!show;
+document.querySelectorAll("[data-p]").forEach(p=>p.hidden=!show||p.dataset.p!==page);
+if(!M){formFor=null;$("known").innerHTML=S.guests.length?`<p class="soft">Déjà inscrit·e ? Touche ton prénom.</p><div class="row" style="margin-top:10px">${S.guests.map(g=>`<button data-me="${g.id}">${esc(g.name)}</button>`).join("")}</div>`:"";return}
+$("askh").textContent=`Salut ${M.name}, tu viens ?`;$("ans").innerHTML=ST.map(([v,em,t])=>`<button data-ans="${v}">${img(em,40)}${t}</button>`).join("");
+$("nav").firstElementChild.innerHTML=[["home","🏠","Accueil"],["list","🛒","La liste"],["rec","🍳","Recettes"],["who","👋","Qui vient"]].map(([k,em,t])=>`<button data-go="${k}" ${k===page?'aria-current="page"':""}>${img(em,28)}${t}${k==="list"&&free.length?`<i aria-label="${free.length} à prendre">${free.length}</i>`:""}</button>`).join("");
+// accueil
+$("mineh").textContent=mine.length?"Ce que tu ramènes":"Tu ne ramènes rien pour l’instant";
+$("todo").innerHTML=mine.map(i=>`<li><label><input type="checkbox" data-done="${i.id}" ${i.done?"checked":""} aria-label="${esc(i.name)} : acheté">${img(emo(i.name,i.cat),36)}<span>${esc(i.name)}<br><span class="soft">${esc(qty(i))}</span></span></label><button class="txt" data-open="${i.id}" aria-label="Options pour ${esc(i.name)}">Options</button></li>`).join("");
+$("pick").textContent=mine.length?"Prendre autre chose":"Choisir ce que je ramène";$("pick").className=mine.length?"":"go big";gauges();
+// liste
+seg($("filt"),[["free",`À prendre (${free.length})`],["me",`Pour moi (${mine.length})`],["all","Tout"]],filt,"f");
+const V=filt==="free"?free:filt==="me"?mine:I;
+$("cats").innerHTML=Object.entries(CATS).map(([c,t])=>{const L=V.filter(i=>i.cat===c);return L.length?`<section><h3>${t}</h3><ul>${L.map(i=>{const w=i.claimed_by&&G(i.claimed_by),n=i.likes.length;return`<li class="it"><button class="open" data-open="${i.id}">${img(emo(i.name,c),42)}<span><b>${esc(i.name)}</b><span class="soft">${[qty(i),n?`${n} en ${n>1?"veulent":"veut"}`:"",i.done?"acheté":""].filter(Boolean).map(esc).join(" · ")}</span></span></button>${w?`<span class="who">${w.id===me?"Toi":esc(w.name)}</span>`:`<button class="go" data-claim="${i.id}" aria-label="Je prends : ${esc(i.name)}">Je prends</button>`}</li>`}).join("")}</ul></section>`:""}).join("")||`<div class="empty">${img(filt==="me"?"🛒":"🍾",96)}<p>${filt==="me"?"Tu n’as encore rien pris.":"Tout est pris, bravo."}</p>${filt==="me"?'<button class="go" data-f="free">Voir ce qui reste</button>':""}</div>`;
+// recettes et cocktail
+$("rh").textContent=`Quantités pour ${heads()} personnes.`;seg($("kind"),[["food","À manger"],["drink","Cocktail maison"]],kind,"kind");$("recs").hidden=kind!=="food";$("cks").hidden=kind!=="drink";
+$("recs").innerHTML=Object.entries(WHEN).map(([w,t])=>`<h3 style="margin-top:8px">${t}</h3>`+Object.entries(REC).filter(([,x])=>x[0]===w).map(([n,x])=>{const it=IDEAS.find(i=>i[2]===n),o=I.find(i=>low(i.name)===low(n)&&i.claimed_by);return`<button data-rec="${n}">${img(it[1],52)}<span><b>${n}</b><span class="soft">${x[1]}${o?` · ${o.claimed_by===me?"toi":esc(G(o.claimed_by).name)}`:""}</span></span></button>`}).join("")).join("");
+const vo=k=>S.guests.filter(g=>g.cocktail===k),mx=Math.max(...Object.keys(COCK).map(k=>vo(k).length));
+$("cks").innerHTML=Object.entries(COCK).map(([k,[t,d]])=>{const v=vo(k),on=M.cocktail===k;return`<article class="card">${pic(k)}<div><h3>${t}</h3><p class="soft">${d}</p><p style="margin-top:6px">${v.length?`${v.length===mx?"🏆 ":""}${v.length} vote${v.length>1?"s":""} : ${v.map(x=>esc(x.name)).join(", ")}`:"Pas encore de vote"}</p></div><div class="row"><button class="${on?"":"go"}" data-v="${k}" aria-pressed="${on}">${on?"✓ Mon vote":"Voter"}</button><button data-rec="${k}">Recette</button></div></article>`}).join("");
+// invités
+const n=coming(),mb=S.guests.filter(g=>g.status==="peut-etre").length;$("gsum").textContent=`${n} confirmé${n>1?"s":""}${mb?`, ${mb} peut-être`:""}. Quantités prévues pour ${heads()}.`;
+$("hey").textContent=M.name;seg($("ms"),[["oui","Je viens"],["peut-etre","Peut-être"],["non","Non"]],M.status,"ms");$("more").hidden=M.status==="non";
+if(formFor!==me){formFor=me;$("mp").value=M.plus;$("mh").value=M.home;$("md").value=M.diet}
+$("gs").innerHTML=S.guests.filter(g=>g.id!==me).map(g=>`<li><div><b>${esc(g.name)}${g.plus?" +"+g.plus:""}</b><div class="soft">${[{oui:"Vient","peut-etre":"Peut-être",non:"Ne vient pas"}[g.status],{dort:"dort sur place",sam:"conduit, ne boit pas",autre:"rentre sans conduire"}[g.home],g.diet].filter(Boolean).map(esc).join(" · ")}</div></div>${admin?`<button class="txt" data-kick="${g.id}">Retirer</button>`:""}</li>`).join("");$("evb").hidden=!admin}
+
+/* --- actions --- */
+let tt;function toast(t,undo){const el=$("toast");el.textContent=t;if(undo){const b=document.createElement("button");b.textContent="Annuler";b.onclick=()=>{el.hidden=true;undo()};el.append(b)}el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,6000)}
+function need(){return!!me}
+function go(p){page=p;draw();scrollTo(0,0)}
+async function clip(t,ok){try{await navigator.clipboard.writeText(t);toast(ok)}catch{modal(`<h3>Copie ce texte</h3><textarea id="ct" rows="8" readonly>${esc(t)}</textarea>`,null)}}
+function modal(h,save,label="Enregistrer"){const d=$("dlg");d.innerHTML=`<form><button type="button" class="x" aria-label="Fermer">×</button>${h}${save?`<button class="go big">${label}</button>`:""}</form>`;const f=d.firstChild;f.onsubmit=e=>{e.preventDefault();if(save){const v=save();d.close();return v}};f.querySelector(".x").onclick=()=>d.close();if(!d.open)d.showModal();d.scrollTop=0}
+$("dlg").onclick=e=>{if(e.target===$("dlg"))$("dlg").close()};
+const opts=c=>Object.entries(CATS).map(([k,t])=>`<option value="${k}" ${k===c?"selected":""}>${t}</option>`).join("");
+function setMe(id){me=id;ls.set("me",id);page="home";draw();scrollTo(0,0)}
+async function claim(x){if(await act("claim",{id:x.id,qty:qty(x)}))toast(`${x.name} : c’est pour toi.`,()=>act("release",{id:x.id}))}
+function detail(x){const w=x.claimed_by&&G(x.claimed_by),mine=w&&w.id===me,rk=Object.keys(REC).find(k=>low(k)===low(x.name)),lk=x.likes.includes(me),by=x.added_by&&G(x.added_by),b=(k,t,c="")=>`<button type="button" class="big ${c}" data-do="${k}">${t}</button>`;
+modal(`<div style="display:grid;justify-items:center;gap:6px;text-align:center">${img(emo(x.name,x.cat),96)}<h3>${esc(x.name)}</h3><p class="soft">${esc(qty(x))}</p><p>${w?`${mine?"Tu le ramènes":esc(w.name)+" le ramène"}`:by?`Idée de ${esc(by.name)}, à prendre`:"À prendre"}</p></div>
+${!w?b("claim","Je prends","go"):mine?b("done",x.done?"Pas encore acheté":"C’est acheté","go"):""}${rk?b("rec","Voir la recette"):""}${!mine?b("like",lk?"✓ J’en veux":"J’en veux aussi"):""}${mine||w&&admin?b("release",mine?"Je ne le ramène plus":"Rendre disponible"):""}<div class="row" style="justify-content:center">${!w||mine||admin?'<button type="button" class="txt" data-do="edit">Modifier</button>':""}${admin||by?.id===me&&(!w||mine)?'<button type="button" class="txt" data-do="del">Supprimer</button>':""}</div>`,null);
+$("dlg").querySelectorAll("[data-do]").forEach(el=>el.onclick=async()=>{const k=el.dataset.do;$("dlg").close();if(k==="rec")recipe(rk);else if(k==="claim")claim(x);
+else if(k==="edit")modal(`<h3>Modifier</h3><label>Nom<input id="en" maxlength="80" required value="${esc(x.name)}"></label><label>Quantité<input id="eq" maxlength="60" value="${esc(qty(x))}"></label><label>Rayon<select id="ec">${opts(x.cat)}</select></label>`,()=>act("edit",{id:x.id,name:$("en").value.trim()||x.name,cat:$("ec").value,qty:$("eq").value===qty(x)?x.qty:$("eq").value}));
+else if(k==="del"){if(await act("del",{id:x.id}))toast("Supprimé.",()=>act("add",{cat:x.cat,name:x.name,per:+x.per,unit:x.unit,qty:x.qty,mine}))}
+else if(await act(k,{id:x.id})&&k==="release")toast(x.name+" est de nouveau à prendre.",mine?()=>act("claim",{id:x.id,qty:x.qty}):null)})}
+// ajout : on tape ou on pioche, puis on dit qui s'en charge
+function adder(cat="sale"){let c=cat;modal(`<h3>Ajouter</h3><label>Chercher ou écrire<input id="aq" maxlength="80" autocomplete="off" placeholder="Rillettes, guacamole…"></label><div id="own"></div><div id="ac" class="row"></div><div id="at"></div>`,null);
+const list=()=>{const q=low($("aq").value),R=IDEAS.map((x,i)=>[x,i]).filter(([x])=>!has(x[0],x[2])&&(q?low(x[2]).includes(q):x[0]===c)),ex=IDEAS.some(x=>low(x[2])===q);
+$("own").innerHTML=q&&!ex?`<button type="button" class="go big" id="ob">Ajouter « ${esc($("aq").value.trim())} »</button>`:"";$("ac").hidden=!!q;
+$("ac").innerHTML=`<select id="acs" aria-label="Rayon">${opts(c).replace(/<option value="cocktail".*?<\/option>/,"")}</select>`;$("acs").onchange=e=>{c=e.target.value;list()};
+const grp=x=>x[0]!=="alcool"?"":x[2].startsWith("Bières")?"Bières":x[4]==="verres"?"Cocktails et shooters":/70 cl/.test(x[4])||!x[3]?"Bouteilles":"Bulles et vins";let last_="";
+$("at").innerHTML=`<ul>${R.sort((a,b)=>["","Bulles et vins","Bouteilles","Cocktails et shooters","Bières"].indexOf(grp(a[0]))-["","Bulles et vins","Bouteilles","Cocktails et shooters","Bières"].indexOf(grp(b[0]))).map(([x,i])=>(grp(x)!==last_?`<li><h3 style="padding:18px 0 8px;color:var(--gold)">${last_=grp(x)}</h3></li>`:"")+`<li class="it"><button type="button" class="open" data-i="${i}">${img(x[1],42)}<span><b>${x[2]}</b><span class="soft">${x[3]?scale(x[3],x[4]):x[5]}</span></span></button></li>`).join("")}</ul>`||"";if(!R.length&&!q)$("at").innerHTML='<p class="soft">Toutes les idées de ce rayon sont déjà dans la liste.</p>';
+$("at").querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const x=IDEAS[b.dataset.i];last(x[0],x[2],x[3]?scale(x[3],x[4]):x[5],x)});if($("ob"))$("ob").onclick=()=>last(c,$("aq").value.trim(),"",null)};
+$("aq").oninput=list;$("dlg").firstChild.onsubmit=e=>{e.preventDefault();$("ob")?.click()};list()}
+function last(cat,name,q,x){modal(`<div style="display:grid;justify-items:center;gap:6px;text-align:center">${img(x?x[1]:emo(name,cat),96)}<h3>${esc(name)}</h3></div><label>Quantité<input id="lq" maxlength="60" value="${esc(q)}" placeholder="2 bouteilles, 500 g, 20 pièces…"></label>${x?"":`<label>Rayon<select id="lc">${opts(cat)}</select></label>`}<button type="button" class="go big" id="i1">Je le ramène</button><button type="button" class="big" id="i2">Quelqu’un d’autre peut le prendre</button>`,null);
+const send=async mine=>{const v=$("lq").value.trim(),k=x?cat:$("lc").value,auto=x&&x[3]&&v===q&&!mine;$("dlg").close();if(await act("add",{cat:k,name,per:auto?x[3]:0,unit:auto?x[4]:"",qty:auto?"":v,mine}))toast(name+(mine?" : c’est pour toi.":" : ajouté à la liste."))};
+$("i1").onclick=()=>send(true);$("i2").onclick=()=>send(false);$("dlg").firstChild.onsubmit=e=>{e.preventDefault();send(true)}}
+const saveMe=p=>{const m=G(me);return act("guest",{status:m.status,plus:m.plus,home:m.home,diet:m.diet,...p})};
+document.addEventListener("click",async ev=>{const b=ev.target.closest("button");if(!b||!S)return;const d=b.dataset,it=i=>S.items.find(x=>x.id===+i);
+if(d.go)go(d.go);else if(d.me)setMe(+d.me);else if(d.ans){asking=false;page="home";if(await saveMe({status:d.ans}))draw()}
+else if(d.f){filt=d.f;draw()}else if(d.kind){kind=d.kind;draw()}else if(d.open){const x=it(d.open);if(x)detail(x)}else if(d.claim){const x=it(d.claim);if(x)claim(x)}
+else if(d.rec)recipe(d.rec);else if(d.v)act("cocktail",{v:G(me).cocktail===d.v?null:d.v});
+else if(d.gap){const c={glace:"matos",verres:"matos"}[d.gap]||d.gap;if(d.st==="2")adder(c);else{filt=d.st==="1"?"free":"all";go("list")}}
+else if(d.ms){if(d.ms==="non"&&S.items.some(i=>i.claimed_by===me))modal("<h3>Tu ne viens plus ?</h3><p>Ce que tu avais pris redevient à prendre.</p>",()=>{saveMe({status:"non"})},"Confirmer");else if(await saveMe({status:d.ms}))toast("C’est noté.")}
+else if(d.kick){const g=G(+d.kick);modal(`<h3>Retirer ${esc(g.name)} ?</h3><p>Ce que cette personne a pris redevient à prendre.</p>`,()=>{act("kick",{id:g.id})},"Retirer")}});
+document.addEventListener("change",e=>{const i=e.target.dataset?.done;if(i)act("done",{id:+i})});
+for(const[i,k]of[["mp","plus"],["mh","home"],["md","diet"]])$(i).onchange=async e=>{if(await saveMe({[k]:k==="plus"?+e.target.value:e.target.value.trim()}))toast("C’est noté.")};
+$("join").onsubmit=async e=>{e.preventDefault();if(!S)return toast("Connexion en cours, réessaie dans un instant.");const n=$("jn").value.trim();if(!n)return;const k=S.guests.find(g=>low(g.name)===low(n));
+if(k)return modal(`<h3>${esc(k.name)} est déjà inscrit·e</h3><p>Si ce n’est pas toi, ferme et ajoute l’initiale de ton nom.</p>`,()=>{setMe(k.id)},"C’est moi");
+const s=await act("join",{name:n});if(s){$("jn").value="";asking=true;setMe(s.guests.find(g=>low(g.name)===low(n)).id)}};
+$("swap").onclick=()=>setMe(null);$("pick").onclick=()=>{filt="free";go("list")};$("addb").onclick=()=>adder();
+$("share").onclick=()=>clip(DEMO?"Le vrai lien arrivera à la mise en ligne.":location.href.split("#")[0]+"#"+code,"Lien copié. Colle-le dans le groupe.");
+$("copy").onclick=()=>{const f=S.items.filter(i=>!i.claimed_by),l=i=>`${emo(i.name,i.cat)} ${i.name}${qty(i)?" ("+qty(i)+")":""}`;clip([`Nouvel an : ${coming()} confirmés`,f.length?"\nÀ prendre :\n"+f.map(l).join("\n"):"\nTout est pris !",...S.guests.map(g=>{const m=S.items.filter(i=>i.claimed_by===g.id);return m.length?`\n${g.name} :\n${m.map(l).join("\n")}`:""}).filter(Boolean),DEMO?"":"\n"+location.href.split("#")[0]+"#"+code].join("\n"),"Récap copié. Colle-le dans le groupe.")};
+$("evb").onclick=()=>{const e=S.event;modal(`<h3>Infos de la soirée</h3><label>Heure<input id="v1" maxlength="40" value="${esc(e.starts)}"></label><label>Adresse<input id="v2" maxlength="160" value="${esc(e.place)}"></label><label>Mot pour les invités<textarea id="v3" maxlength="400" rows="3">${esc(e.note)}</textarea></label><label>Combien de personnes tu attends<input id="v4" type="number" min="2" max="60" required value="${e.estimate}"></label>`,()=>{act("event",{starts:$("v1").value.trim(),place:$("v2").value.trim(),note:$("v3").value.trim(),estimate:+$("v4").value})})};
+function tick(){const s=Math.floor((Date.parse("2027-01-01T00:00:00+01:00")-Date.now())/1000),d=Math.floor(s/86400);$("clock").textContent=s<=0?"Bonne année !":`Minuit dans ${d?d+" j ":""}${Math.floor(s/3600)%24} h`+(d?"":` ${Math.floor(s/60)%60} min`)}
+$("demo").hidden=!DEMO;tower(0);tick();setInterval(tick,10000);pull();
+if(!DEMO){setInterval(()=>{if(!document.hidden)pull()},5000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull()})}
+}</script></body></html>
