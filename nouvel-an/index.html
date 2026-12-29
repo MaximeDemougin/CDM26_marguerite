@@ -14,12 +14,12 @@ button{min-height:48px;border:1.5px solid var(--line);background:none;border-rad
 .go{background:var(--foil);color:#000;border-color:transparent}.big{width:100%;min-height:56px;font-size:18px}.txt{border-color:transparent;color:var(--gold);padding-inline:6px}
 input,select,textarea{width:100%;min-height:50px;padding:11px 14px;background:var(--deep);border:1.5px solid #75623a;border-radius:12px}label{display:grid;gap:5px;font-size:15px;color:var(--soft)}label>*{font-size:17px;color:var(--ink)}
 :focus-visible{outline:3px solid #fff1c4;outline-offset:2px}.e{display:block;flex:none;object-fit:contain}a{color:var(--gold)}
-.card{background:var(--up);border-radius:18px;padding:18px;display:grid;gap:14px}
+.card{background:var(--up);border-radius:18px;padding:18px;display:grid;gap:14px}.card.top{display:flex}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:auto;background:var(--up);border-radius:14px;padding:4px}.seg button{border:0;border-radius:11px;padding:8px 4px;font-size:16px;white-space:nowrap;color:var(--soft);min-height:46px}.seg button[aria-pressed=true]{background:#4a3d1e;color:var(--ink)}
 dialog{border:0;border-radius:22px;background:var(--up);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 40px);padding:20px;overflow-y:auto}dialog::backdrop{background:#000b}dialog form{display:grid;gap:14px}.x{justify-self:end;width:48px;padding:0;border:0;font-size:26px;font-weight:400;margin:-8px -8px -14px 0}
 @media(max-width:600px){dialog{margin:auto 0 0;width:100%;max-width:100%;border-radius:22px 22px 0 0;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}}
 #toast{position:fixed;z-index:9;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#000;padding:10px 16px;border-radius:14px;width:max-content;max-width:calc(100vw - 32px);display:flex;align-items:center;gap:8px}#toast button{border:0;color:#6b4a00;text-decoration:underline;padding:0 8px}
-nav{position:fixed;z-index:5;inset:auto 0 0;background:#14110a;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}nav div{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr)}nav button{border:0;border-radius:0;min-height:68px;padding:8px 2px;display:grid;justify-items:center;gap:2px;font-size:14px;color:var(--soft);position:relative}nav .e{filter:grayscale(1);opacity:.65}nav [aria-current=page]{color:var(--gold)}nav [aria-current=page] .e{filter:none;opacity:1}nav i{position:absolute;top:5px;left:calc(50% + 10px);background:var(--gold);color:#000;border-radius:10px;min-width:20px;padding:0 5px;font:600 13px/20px Outfit,sans-serif}
+nav{position:fixed;z-index:5;inset:auto 0 0;background:#14110a;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}nav div{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr)}nav button{border:0;border-radius:0;min-height:68px;padding:8px 2px;display:grid;justify-items:center;gap:2px;font-size:13.5px;color:var(--soft);position:relative}nav .e{filter:grayscale(1);opacity:.65}nav [aria-current=page]{color:var(--gold)}nav [aria-current=page] .e{filter:none;opacity:1}nav i{position:absolute;top:5px;left:calc(50% + 10px);background:var(--gold);color:#000;border-radius:10px;min-width:20px;padding:0 5px;font:600 13px/20px Outfit,sans-serif}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <p id="demo" hidden style="background:#fff1c4;color:#000;text-align:center;padding:8px 16px;font-size:15px">Mode démo : prénoms d’exemple, rien n’est enregistré.</p>
@@ -34,7 +34,8 @@ nav{position:fixed;z-index:5;inset:auto 0 0;background:#14110a;border-top:1px so
 <style>#todo li{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line)}#todo label{flex:1;display:flex;align-items:center;gap:12px;min-height:60px;cursor:pointer;color:var(--ink)}#todo input{width:26px;min-height:26px;height:26px;padding:0;accent-color:#e3b94f;flex:none}#todo input:checked~span{text-decoration:line-through;opacity:.6}
 #gauge button{width:100%;border:0;padding:10px 0;display:grid;grid-template-columns:36px 1fr;gap:4px 12px;align-items:center;text-align:left;font-weight:400;border-radius:8px}#gauge b{font-weight:600}.bar{position:relative;height:14px;border-radius:7px;background:#000}.bar i{position:absolute;inset:0 auto 0 0;border-radius:7px}.bar .want{background:repeating-linear-gradient(115deg,#8f6d24 0 4px,#3a2e12 4px 8px)}.bar .got{background:var(--foil)}.bad{color:#ffb09a}.good{color:#a9e0a0}
 .k{display:inline-block;width:24px;height:12px;border-radius:6px;margin-right:6px}details{font-size:15px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--gold)}</style>
-<div class="pg" data-p="home" hidden style="padding-top:0"><section class="card"><h3 id="mineh"></h3><ul id="todo"></ul><button class="go big" id="pick"></button></section>
+<style>#vote{display:grid;gap:8px}#vote button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:6px 14px 6px 6px;min-height:60px;background:#0b0a08;position:relative}#vote button[aria-pressed=true]{border-color:var(--gold);background:#33290f}#vote svg{width:68px!important;flex:none;border-radius:9px}#vote span{flex:1}#vote small{display:block;font-size:15px;font-weight:400;color:var(--soft)}#vote em{font-style:normal;color:var(--gold);white-space:nowrap}</style>
+<div class="pg" data-p="home" hidden style="padding-top:0"><section class="card"><div><h3>Vote pour le cocktail</h3><p class="soft" id="vh"></p></div><div id="vote"></div><button class="txt" data-go="cock">Voir les recettes des cocktails</button></section><section class="card"><h3 id="mineh"></h3><ul id="todo"></ul><button class="go big" id="pick"></button></section>
 <section class="card"><div><h3>On a assez ?</h3><p id="verdict" style="margin-top:4px"></p></div><div id="gauge"></div><div class="row soft" style="font-size:15px;gap:4px 18px"><span><i class="k" style="background:var(--foil)"></i>pris</span><span><i class="k" style="background:repeating-linear-gradient(115deg,#8f6d24 0 4px,#3a2e12 4px 8px)"></i>encore à prendre</span></div><details><summary>Comment c’est calculé</summary><p class="soft" id="skip"></p></details></section></div>
 
 <style>.it{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line)}.it>.open{flex:1;border:0;padding:10px 0;display:flex;align-items:center;gap:12px;text-align:left;font-weight:400;min-height:68px;border-radius:8px}.it b{display:block;font-weight:600;line-height:1.25;overflow-wrap:anywhere}.it .go{flex:none;padding-inline:16px}.who{color:var(--soft);flex:none;max-width:32%;overflow-wrap:anywhere;text-align:right}#cats section+section{margin-top:26px}#cats h3{color:var(--gold);padding-bottom:8px}
@@ -45,7 +46,8 @@ nav{position:fixed;z-index:5;inset:auto 0 0;background:#14110a;border-top:1px so
 #cks{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}#cks article{padding:0 16px 16px;overflow:hidden;gap:12px;align-content:space-between}#cks svg{width:calc(100% + 32px)!important;margin:0 -16px}#cks .row button{flex:1}
 .rec h3{overflow-wrap:anywhere;font:400 clamp(22px,6vw,28px)/1.1 Limelight,serif;color:var(--gold)}.rec h4{margin:4px 0 0;font-size:18px}.ing li{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-top:1px solid var(--line)}.ing span:last-child{white-space:nowrap;color:var(--gold)}
 .steps label{display:grid;grid-template-columns:26px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:start;cursor:pointer}.steps input{width:24px;min-height:24px;height:24px;padding:0;accent-color:#e3b94f}.steps input:checked+span{opacity:.5;text-decoration:line-through}.tip{background:#000;border-radius:12px;padding:12px 14px}</style>
-<div class="pg" data-p="rec" hidden><div><h2>Recettes</h2><p class="soft" id="rh" style="margin-top:6px"></p></div><div class="seg" id="kind"></div><div id="recs"></div><div id="cks"></div></div>
+<div class="pg" data-p="rec" hidden><div><h2>Recettes</h2><p class="soft" id="rh" style="margin-top:6px"></p></div><div id="recs"></div></div>
+<div class="pg" data-p="cock" hidden><div><h2>Le cocktail maison</h2><p class="soft" id="ckh" style="margin-top:6px"></p></div><div id="cks"></div><button class="big" id="cadd">+ Ajouter un ingrédient à la liste</button></div>
 
 <style>#gs li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}</style>
 <div class="pg" data-p="who" hidden><div><h2>Qui vient</h2><p class="soft" id="gsum" style="margin-top:6px"></p></div>
@@ -201,7 +203,21 @@ const IDEAS=[
 ["alcool", "🍺", "Bières Budweiser", 0.6, "bouteilles"],
 ["alcool", "🍺", "Bières Mélusine", 0.6, "bouteilles"],
 ["alcool", "🍺", "Bières IPA artisanale", 0.6, "bouteilles"],
-["softs", "🍺", "Bières sans alcool", 0.6, "bouteilles"]];
+["softs", "🍺", "Bières sans alcool", 0.6, "bouteilles"],
+["cocktail", "🍋", "Citrons verts", 0.5, "pièces"],
+["cocktail", "🍋", "Citrons jaunes", 0.3, "pièces"],
+["cocktail", "🌿", "Menthe fraîche", 0, "", "2 bouquets"],
+["cocktail", "🍯", "Sirop de sucre de canne", 0.03, "bouteille(s) 70 cl"],
+["cocktail", "🥤", "Ginger beer", 0.25, "L"],
+["cocktail", "🍍", "Jus d’ananas", 0.15, "L"],
+["cocktail", "🍊", "Jus d’orange", 0.2, "L"],
+["cocktail", "🥥", "Crème de coco", 0, "", "1 boîte"],
+["cocktail", "🫧", "Eau gazeuse pour cocktail", 0.1, "L"],
+["cocktail", "🧊", "Glace pilée", 0.3, "kg"],
+["cocktail", "🍓", "Fruits pour la déco", 0, "", "2 barquettes"],
+["cocktail", "🥤", "Pailles", 2, "pièces"],
+["cocktail", "🍸", "Shaker et doseur", 0, "", "1"],
+["cocktail", "🥣", "Grand saladier et louche", 0, "", "1"]];
 // ingrédients : [nom, cl par verre, contenance en cl, libellé]
 const COCK={angevine:["Soupe angevine","Se prépare en saladier l’après-midi. Les bulles au dernier moment.",[["Crémant de Loire",10,75,"bouteille(s)"],["Cointreau",1.5,70,"bouteille(s) 70 cl"],["Jus de citron",1.5,100,"L"],["Sirop de sucre de canne",1,70,"bouteille(s) 70 cl"]]],
 f75:["French 75","Gin, citron, champagne. Court, sec, très réveillon.",[["Champagne ou crémant pour cocktail",6,75,"bouteille(s)"],["Gin",3,70,"bouteille(s) 70 cl"],["Jus de citron",1.5,100,"L"],["Sirop de sucre de canne",1.5,70,"bouteille(s) 70 cl"]]],
@@ -214,7 +230,7 @@ const img=(e,s=40)=>`<img class="e" src="https://cdn.jsdelivr.net/npm/@lobehub/f
 document.addEventListener("error",e=>{const t=e.target;if(t.className==="e"){const s=document.createElement("span");s.textContent=t.alt;s.style.cssText=`font-size:${t.width*.78}px;line-height:${t.width}px;width:${t.width}px;text-align:center;flex:none`;t.replaceWith(s)}},true);
 const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),low=s=>s.trim().toLowerCase();
 const ls={get(k){try{return localStorage.getItem("nye-"+k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem("nye-"+k):localStorage.setItem("nye-"+k,v)}catch{}}};
-const DEMO=!CONFIG.url;let S=null,me=null,filt="free",icat="sale",raw="",seq=0,page="home",asking=false,kind="food";
+const DEMO=!CONFIG.url;let S=null,me=null,filt="free",icat="sale",raw="",seq=0,page="home",asking=false;
 let [code,admin]=(/^#[a-z0-9]{10}(\.[a-z0-9]{12})?$/.test(location.hash)?location.hash.slice(1):"").split(".");
 if(code&&code!==ls.get("code")){ls.set("code",code);ls.set("me",null);ls.set("admin",null)}
 if(admin)ls.set("admin",admin);code=code||ls.get("code");admin=ls.get("admin");
@@ -229,7 +245,7 @@ f75:["#2a2212",g=>`<path d="M112 46L118 118Q130 128 142 118L148 46Z" fill="url(#
 hugo:["#2a2212",g=>`<path d="M82 62Q84 124 130 126Q176 124 178 62Z" fill="url(#${g})"/>${cube(112,82,14)}${cube(146,90,-12)}${bub(130,74)}<path d="M86 30Q66 124 130 130Q194 124 174 30" fill="#ffffff18" stroke="#fff" stroke-width="3"/><path d="M130 130V160M100 162H160" stroke="#fff" stroke-width="4" stroke-linecap="round"/>${leaf(118,56,-24)}${leaf(130,58,4)}${leaf(142,56,32)}${lime(172,58)}`,"#f0f7c4","#c9dd7a"],
 mule:["#2a2212",g=>`<path d="M172 70q36-2 34 26t-38 26" fill="none" stroke="#a9552b" stroke-width="10"/><path d="M80 52L88 156Q130 166 172 156L180 52Z" fill="url(#${g})"/><path d="M96 66L101 150" stroke="#ffd9b8" stroke-width="7" stroke-linecap="round" opacity=".7"/><ellipse cx="130" cy="52" rx="50" ry="11" fill="#7d3a1a"/><ellipse cx="130" cy="54" rx="43" ry="8" fill="#f6e3a4"/>${cube(116,48,10)}${cube(142,46,-14)}${leaf(100,48,-26)}${leaf(108,46,-4)}${lime(166,42)}`,"#f0a066","#b9602f"],
 sobre:["#2a2212",g=>`<path d="M91 56L97 156Q130 163 163 156L169 56Z" fill="url(#${g})"/>${cube(116,78,12)}${cube(142,100,-14)}${cube(118,126,22)}${bub(134,76)}<path d="M88 26L95 158Q130 167 165 158L172 26" fill="#ffffff18" stroke="#fff" stroke-width="3"/><path d="M148 92L170 10" stroke="#2e7d46" stroke-width="3"/>${[0,1,2,3,4,5].map(i=>`<path d="M${167-i*3.2} ${20+i*12}l12-7M${167-i*3.2} ${20+i*12}l-10-9" stroke="#48a862" stroke-width="3.5" stroke-linecap="round"/>`).join("")}${lime(94,40,"#e2574c",18)}`,"#ffd98c","#e8a03c"]};
-const pic=k=>{const[b,f,c1,c2]=DRAW[k];return`<svg viewBox="0 0 260 178" aria-hidden="true" style="display:block;width:100%;background:${b}"><defs><linearGradient id="g-${k}" x2="0" y2="1"><stop stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><ellipse cx="130" cy="166" rx="74" ry="7" fill="#0003"/>${f("g-"+k)}</svg>`};
+const pic=(k,s="")=>{const[b,f,c1,c2]=DRAW[k];return`<svg viewBox="0 0 260 178" aria-hidden="true" style="display:block;width:100%;background:${b}"><defs><linearGradient id="g-${k}${s}" x2="0" y2="1"><stop stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><ellipse cx="130" cy="166" rx="74" ry="7" fill="#0003"/>${f("g-"+k+s)}</svg>`};
 
 /* --- données --- */
 const demo=(()=>{let n=40;const s={event:{estimate:10,starts:"à partir de 16 h pour aider",place:"",note:""},guests:[["Max","oui",0,"","dort"],["Julie","oui",0,"","dort"],["Léa","oui",1,"végétarienne","dort"],["Hugo","oui",0,"","sam"],["Inès","peut-etre",0,"","" ]].map((g,i)=>({id:i+1,name:g[0],status:g[1],plus:g[2],diet:g[3],home:g[4],cocktail:["angevine","angevine","hugo","sobre",null][i]})),
@@ -311,7 +327,7 @@ $("hero").hidden=show&&page!=="home";$("gate").hidden=!!M;$("ask").hidden=!M||!a
 document.querySelectorAll("[data-p]").forEach(p=>p.hidden=!show||p.dataset.p!==page);
 if(!M){formFor=null;$("known").innerHTML=S.guests.length?`<p class="soft">Déjà inscrit·e ? Touche ton prénom.</p><div class="row" style="margin-top:10px">${S.guests.map(g=>`<button data-me="${g.id}">${esc(g.name)}</button>`).join("")}</div>`:"";return}
 $("askh").textContent=`Salut ${M.name}, tu viens ?`;$("ans").innerHTML=ST.map(([v,em,t])=>`<button data-ans="${v}">${img(em,40)}${t}</button>`).join("");
-$("nav").firstElementChild.innerHTML=[["home","🏠","Accueil"],["list","🛒","La liste"],["rec","🍳","Recettes"],["who","👋","Qui vient"]].map(([k,em,t])=>`<button data-go="${k}" ${k===page?'aria-current="page"':""}>${img(em,28)}${t}${k==="list"&&free.length?`<i aria-label="${free.length} à prendre">${free.length}</i>`:""}</button>`).join("");
+$("nav").firstElementChild.innerHTML=[["home","🏠","Accueil"],["list","🛒","La liste"],["rec","🍳","Recettes"],["cock","🍸","Cocktail"],["who","👋","Qui vient"]].map(([k,em,t])=>`<button data-go="${k}" ${k===page?'aria-current="page"':""}>${img(em,28)}${t}${k==="list"&&free.length?`<i aria-label="${free.length} à prendre">${free.length}</i>`:""}</button>`).join("");
 // accueil
 $("mineh").textContent=mine.length?"Ce que tu ramènes":"Tu ne ramènes rien pour l’instant";
 $("todo").innerHTML=mine.map(i=>`<li><label><input type="checkbox" data-done="${i.id}" ${i.done?"checked":""} aria-label="${esc(i.name)} : acheté">${img(emo(i.name,i.cat),36)}<span>${esc(i.name)}<br><span class="soft">${esc(qty(i))}</span></span></label><button class="txt" data-open="${i.id}" aria-label="Options pour ${esc(i.name)}">Options</button></li>`).join("");
@@ -321,10 +337,14 @@ seg($("filt"),[["free",`À prendre (${free.length})`],["me",`Pour moi (${mine.le
 const V=filt==="free"?free:filt==="me"?mine:I;
 $("cats").innerHTML=Object.entries(CATS).map(([c,t])=>{const L=V.filter(i=>i.cat===c);return L.length?`<section><h3>${t}</h3><ul>${L.map(i=>{const w=i.claimed_by&&G(i.claimed_by),n=i.likes.length;return`<li class="it"><button class="open" data-open="${i.id}">${img(emo(i.name,c),42)}<span><b>${esc(i.name)}</b><span class="soft">${[qty(i),n?`${n} en ${n>1?"veulent":"veut"}`:"",i.done?"acheté":""].filter(Boolean).map(esc).join(" · ")}</span></span></button>${w?`<span class="who">${w.id===me?"Toi":esc(w.name)}</span>`:`<button class="go" data-claim="${i.id}" aria-label="Je prends : ${esc(i.name)}">Je prends</button>`}</li>`}).join("")}</ul></section>`:""}).join("")||`<div class="empty">${img(filt==="me"?"🛒":"🍾",96)}<p>${filt==="me"?"Tu n’as encore rien pris.":"Tout est pris, bravo."}</p>${filt==="me"?'<button class="go" data-f="free">Voir ce qui reste</button>':""}</div>`;
 // recettes et cocktail
-$("rh").textContent=`Quantités pour ${heads()} personnes.`;seg($("kind"),[["food","À manger"],["drink","Cocktail maison"]],kind,"kind");$("recs").hidden=kind!=="food";$("cks").hidden=kind!=="drink";
+$("rh").textContent=`Quantités pour ${heads()} personnes.`;
 $("recs").innerHTML=Object.entries(WHEN).map(([w,t])=>`<h3 style="margin-top:8px">${t}</h3>`+Object.entries(REC).filter(([,x])=>x[0]===w).map(([n,x])=>{const it=IDEAS.find(i=>i[2]===n),o=I.find(i=>low(i.name)===low(n)&&i.claimed_by);return`<button data-rec="${n}">${img(it[1],52)}<span><b>${n}</b><span class="soft">${x[1]}${o?` · ${o.claimed_by===me?"toi":esc(G(o.claimed_by).name)}`:""}</span></span></button>`}).join("")).join("");
 const vo=k=>S.guests.filter(g=>g.cocktail===k),mx=Math.max(...Object.keys(COCK).map(k=>vo(k).length));
 $("cks").innerHTML=Object.entries(COCK).map(([k,[t,d]])=>{const v=vo(k),on=M.cocktail===k;return`<article class="card">${pic(k)}<div><h3>${t}</h3><p class="soft">${d}</p><p style="margin-top:6px">${v.length?`${v.length===mx?"🏆 ":""}${v.length} vote${v.length>1?"s":""} : ${v.map(x=>esc(x.name)).join(", ")}`:"Pas encore de vote"}</p></div><div class="row"><button class="${on?"":"go"}" data-v="${k}" aria-pressed="${on}">${on?"✓ Mon vote":"Voter"}</button><button data-rec="${k}">Recette</button></div></article>`}).join("");
+const wn=mx?Object.keys(COCK).filter(k=>vo(k).length===mx).map(k=>COCK[k][0]):[];
+$("ckh").textContent=`Un vote chacun. ${wn.length?`En tête : ${wn.join(", ")}.`:"Personne n’a encore voté."}`;
+$("vh").textContent=M.cocktail?"C’est noté. Touche un autre pour changer.":"Touche celui que tu préfères.";
+$("vote").innerHTML=Object.entries(COCK).map(([k,[t]])=>{const v=vo(k),on=M.cocktail===k;return`<button data-v="${k}" aria-pressed="${on}">${pic(k,"v")}<span>${t}<small>${v.length?v.map(x=>esc(x.name)).join(", "):k==="sobre"?"Sans alcool":"Pas encore de vote"}</small></span><em>${on?"✓ ":""}${v.length||""}</em></button>`}).join("");
 // invités
 const n=coming(),mb=S.guests.filter(g=>g.status==="peut-etre").length;$("gsum").textContent=`${n} confirmé${n>1?"s":""}${mb?`, ${mb} peut-être`:""}. Quantités prévues pour ${heads()}.`;
 $("hey").textContent=M.name;seg($("ms"),[["oui","Je viens"],["peut-etre","Peut-être"],["non","Non"]],M.status,"ms");$("more").hidden=M.status==="non";
@@ -352,7 +372,7 @@ else if(await act(k,{id:x.id})&&k==="release")toast(x.name+" est de nouveau à p
 function adder(cat="sale"){let c=cat;modal(`<h3>Ajouter</h3><label>Chercher ou écrire<input id="aq" maxlength="80" autocomplete="off" placeholder="Rillettes, guacamole…"></label><div id="own"></div><div id="ac" class="row"></div><div id="at"></div>`,null);
 const list=()=>{const q=low($("aq").value),R=IDEAS.map((x,i)=>[x,i]).filter(([x])=>!has(x[0],x[2])&&(q?low(x[2]).includes(q):x[0]===c)),ex=IDEAS.some(x=>low(x[2])===q);
 $("own").innerHTML=q&&!ex?`<button type="button" class="go big" id="ob">Ajouter « ${esc($("aq").value.trim())} »</button>`:"";$("ac").hidden=!!q;
-$("ac").innerHTML=`<select id="acs" aria-label="Rayon">${opts(c).replace(/<option value="cocktail".*?<\/option>/,"")}</select>`;$("acs").onchange=e=>{c=e.target.value;list()};
+$("ac").innerHTML=`<select id="acs" aria-label="Rayon">${opts(c)}</select>`;$("acs").onchange=e=>{c=e.target.value;list()};
 const grp=x=>x[0]!=="alcool"?"":x[2].startsWith("Bières")?"Bières":x[4]==="verres"?"Cocktails et shooters":/70 cl/.test(x[4])||!x[3]?"Bouteilles":"Bulles et vins";let last_="";
 $("at").innerHTML=`<ul>${R.sort((a,b)=>["","Bulles et vins","Bouteilles","Cocktails et shooters","Bières"].indexOf(grp(a[0]))-["","Bulles et vins","Bouteilles","Cocktails et shooters","Bières"].indexOf(grp(b[0]))).map(([x,i])=>(grp(x)!==last_?`<li><h3 style="padding:18px 0 8px;color:var(--gold)">${last_=grp(x)}</h3></li>`:"")+`<li class="it"><button type="button" class="open" data-i="${i}">${img(x[1],42)}<span><b>${x[2]}</b><span class="soft">${x[3]?scale(x[3],x[4]):x[5]}</span></span></button></li>`).join("")}</ul>`||"";if(!R.length&&!q)$("at").innerHTML='<p class="soft">Toutes les idées de ce rayon sont déjà dans la liste.</p>';
 $("at").querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const x=IDEAS[b.dataset.i];last(x[0],x[2],x[3]?scale(x[3],x[4]):x[5],x)});if($("ob"))$("ob").onclick=()=>last(c,$("aq").value.trim(),"",null)};
@@ -363,7 +383,7 @@ $("i1").onclick=()=>send(true);$("i2").onclick=()=>send(false);$("dlg").firstChi
 const saveMe=p=>{const m=G(me);return act("guest",{status:m.status,plus:m.plus,home:m.home,diet:m.diet,...p})};
 document.addEventListener("click",async ev=>{const b=ev.target.closest("button");if(!b||!S)return;const d=b.dataset,it=i=>S.items.find(x=>x.id===+i);
 if(d.go)go(d.go);else if(d.me)setMe(+d.me);else if(d.ans){asking=false;page="home";if(await saveMe({status:d.ans}))draw()}
-else if(d.f){filt=d.f;draw()}else if(d.kind){kind=d.kind;draw()}else if(d.open){const x=it(d.open);if(x)detail(x)}else if(d.claim){const x=it(d.claim);if(x)claim(x)}
+else if(d.f){filt=d.f;draw()}else if(d.open){const x=it(d.open);if(x)detail(x)}else if(d.claim){const x=it(d.claim);if(x)claim(x)}
 else if(d.rec)recipe(d.rec);else if(d.v)act("cocktail",{v:G(me).cocktail===d.v?null:d.v});
 else if(d.gap){const c={glace:"matos",verres:"matos"}[d.gap]||d.gap;if(d.st==="2")adder(c);else{filt=d.st==="1"?"free":"all";go("list")}}
 else if(d.ms){if(d.ms==="non"&&S.items.some(i=>i.claimed_by===me))modal("<h3>Tu ne viens plus ?</h3><p>Ce que tu avais pris redevient à prendre.</p>",()=>{saveMe({status:"non"})},"Confirmer");else if(await saveMe({status:d.ms}))toast("C’est noté.")}
@@ -373,7 +393,7 @@ for(const[i,k]of[["mp","plus"],["mh","home"],["md","diet"]])$(i).onchange=async 
 $("join").onsubmit=async e=>{e.preventDefault();if(!S)return toast("Connexion en cours, réessaie dans un instant.");const n=$("jn").value.trim();if(!n)return;const k=S.guests.find(g=>low(g.name)===low(n));
 if(k)return modal(`<h3>${esc(k.name)} est déjà inscrit·e</h3><p>Si ce n’est pas toi, ferme et ajoute l’initiale de ton nom.</p>`,()=>{setMe(k.id)},"C’est moi");
 const s=await act("join",{name:n});if(s){$("jn").value="";asking=true;setMe(s.guests.find(g=>low(g.name)===low(n)).id)}};
-$("swap").onclick=()=>setMe(null);$("pick").onclick=()=>{filt="free";go("list")};$("addb").onclick=()=>adder();
+$("swap").onclick=()=>setMe(null);$("pick").onclick=()=>{filt="free";go("list")};$("addb").onclick=()=>adder();$("cadd").onclick=()=>adder("cocktail");
 $("share").onclick=()=>clip(DEMO?"Le vrai lien arrivera à la mise en ligne.":location.href.split("#")[0]+"#"+code,"Lien copié. Colle-le dans le groupe.");
 $("copy").onclick=()=>{const f=S.items.filter(i=>!i.claimed_by),l=i=>`${emo(i.name,i.cat)} ${i.name}${qty(i)?" ("+qty(i)+")":""}`;clip([`Nouvel an : ${coming()} confirmés`,f.length?"\nÀ prendre :\n"+f.map(l).join("\n"):"\nTout est pris !",...S.guests.map(g=>{const m=S.items.filter(i=>i.claimed_by===g.id);return m.length?`\n${g.name} :\n${m.map(l).join("\n")}`:""}).filter(Boolean),DEMO?"":"\n"+location.href.split("#")[0]+"#"+code].join("\n"),"Récap copié. Colle-le dans le groupe.")};
 $("evb").onclick=()=>{const e=S.event;modal(`<h3>Infos de la soirée</h3><label>Heure<input id="v1" maxlength="40" value="${esc(e.starts)}"></label><label>Adresse<input id="v2" maxlength="160" value="${esc(e.place)}"></label><label>Mot pour les invités<textarea id="v3" maxlength="400" rows="3">${esc(e.note)}</textarea></label><label>Combien de personnes tu attends<input id="v4" type="number" min="2" max="60" required value="${e.estimate}"></label>`,()=>{act("event",{starts:$("v1").value.trim(),place:$("v2").value.trim(),note:$("v3").value.trim(),estimate:+$("v4").value})})};
