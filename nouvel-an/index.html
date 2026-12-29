@@ -26,7 +26,7 @@ nav{position:fixed;z-index:5;inset:auto 0 0;background:#14110a;border-top:1px so
 <main>
 <style>.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:center}.hero svg{width:100%;display:block}.hero>div{display:grid;gap:10px}#clock{color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums}@media(max-width:480px){.hero{grid-template-columns:1.25fr 1fr;gap:6px}h1{font-size:31px}}
 .ans button{display:flex;align-items:center;gap:14px;text-align:left;font-size:19px;min-height:72px;width:100%;background:var(--up)}.ans{display:grid;gap:12px}</style>
-<div class="pg" id="hero"><div class="hero"><div><h1>Nouvel an chez Max et Julie</h1><p id="info"></p><p id="clock"></p></div><svg id="tower" viewBox="0 0 400 390" role="img" aria-label="Pyramide de coupes de champagne qui se remplit quand la liste avance"></svg></div><p id="msg" role="status" hidden></p></div>
+<div class="pg" id="hero"><div class="hero"><div><h1>Nouvel an chez Max et Julie</h1><p id="info"></p><p id="clock"></p></div><svg id="tower" viewBox="0 0 400 390" role="img" aria-label="Pyramide de coupes de champagne qui se remplit quand la liste avance"></svg></div><p id="msg" role="status">Chargement…</p></div>
 
 <div class="pg" id="gate" hidden style="padding-top:0"><form id="join" class="card"><label for="jn" style="font-size:20px;color:var(--ink)">Ton prénom</label><input id="jn" maxlength="30" required autocomplete="given-name"><button class="go big">C’est parti</button></form><div id="known"></div></div>
 <div class="pg" id="ask" hidden style="padding-top:0"><h2 id="askh"></h2><div class="ans" id="ans"></div></div>
